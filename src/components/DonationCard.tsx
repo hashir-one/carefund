@@ -307,7 +307,7 @@ export function DonationCard({
           donationId: orderData.donationId,
         },
         theme: {
-          color: "#059669",
+          color: "#2563eb",
         },
         modal: {
           backdropclose: false,
@@ -393,7 +393,7 @@ export function DonationCard({
     >
       <div className="mb-4 flex items-center justify-between gap-2">
         <h3 className="text-lg font-bold text-slate-900">Contribute to Care</h3>
-        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-emerald-700">
+        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-blue-700">
           <Lock className="h-3.5 w-3.5" />
           Razorpay Secure
         </span>
@@ -437,7 +437,7 @@ export function DonationCard({
       {!isActive ? (
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
           {campaignStatus === "COMPLETED" && (
-            <p className="font-medium text-emerald-800">
+            <p className="font-medium text-blue-800">
               This fundraiser has reached completion and is no longer accepting new donations.
             </p>
           )}
@@ -455,15 +455,15 @@ export function DonationCard({
       ) : (
         <form onSubmit={handleDonate} className="space-y-4">
           {receipt && (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+            <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">
               <div className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
                 <div className="space-y-1">
                   <p className="font-bold">
                     Thank you! {receipt.amount ? formatINR(receipt.amount) : "Donation"} received
                   </p>
                   {receipt.paymentId && (
-                    <p className="break-all text-xs text-emerald-800 font-mono">
+                    <p className="break-all text-xs text-blue-800 font-mono">
                       Payment ID: {receipt.paymentId}
                     </p>
                   )}
@@ -525,7 +525,7 @@ export function DonationCard({
                     onClick={() => setAmountInput(String(preset))}
                     className={`min-h-[44px] rounded-xl border py-2 text-sm font-semibold transition-colors cursor-pointer tabular-nums ${
                       selected
-                        ? "border-emerald-600 bg-emerald-50 text-emerald-800 shadow-xs"
+                        ? "border-blue-600 bg-blue-50 text-blue-800 shadow-xs"
                         : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
                     }`}
                   >
@@ -546,7 +546,7 @@ export function DonationCard({
                 value={amountInput}
                 onChange={(e) => setAmountInput(e.target.value)}
                 placeholder="Enter custom INR amount (min ₹10)"
-                className="min-h-[44px] w-full rounded-xl border border-slate-200 py-2.5 pl-9 pr-3.5 text-base font-semibold text-slate-900 tabular-nums focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+                className="min-h-[44px] w-full rounded-xl border border-slate-200 py-2.5 pl-9 pr-3.5 text-base font-semibold text-slate-900 tabular-nums focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
               />
             </div>
           </div>
@@ -564,7 +564,7 @@ export function DonationCard({
               placeholder={
                 isAnonymous ? "Optional — shown publicly as Well-wisher" : "Enter full name"
               }
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 px-3.5 py-2 text-base text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+              className="min-h-[44px] w-full rounded-xl border border-slate-200 px-3.5 py-2 text-base text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
             />
           </div>
 
@@ -578,7 +578,7 @@ export function DonationCard({
               value={donorEmail}
               onChange={(e) => setDonorEmail(e.target.value)}
               placeholder="you@example.com"
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 px-3.5 py-2 text-base text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+              className="min-h-[44px] w-full rounded-xl border border-slate-200 px-3.5 py-2 text-base text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
             />
           </div>
 
@@ -593,7 +593,7 @@ export function DonationCard({
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Wishing a speedy recovery..."
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-base text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-base text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
             />
           </div>
 
@@ -602,7 +602,7 @@ export function DonationCard({
               type="checkbox"
               checked={isAnonymous}
               onChange={(e) => setIsAnonymous(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+              className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
             />
             <span>Donate Anonymously (display as &ldquo;Well-wisher&rdquo;)</span>
           </label>
@@ -610,7 +610,7 @@ export function DonationCard({
           <button
             type="submit"
             disabled={processing}
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:opacity-60 cursor-pointer"
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-700 disabled:opacity-60 cursor-pointer"
           >
             {processing && <Loader2 className="h-4 w-4 animate-spin" />}
             {processing

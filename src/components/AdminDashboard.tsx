@@ -141,7 +141,7 @@ export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
               <CheckCircle2 className="h-5 w-5" />
             </span>
             <div>
@@ -155,7 +155,7 @@ export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
               <ShieldCheck className="h-5 w-5" />
             </span>
             <div>
@@ -169,7 +169,7 @@ export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
               <HeartHandshake className="h-5 w-5" />
             </span>
             <div>
@@ -217,7 +217,7 @@ export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search title, hospital, organizer..."
-            className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-xs"
+            className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-xs"
           />
         </div>
       </div>
@@ -246,7 +246,7 @@ export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
                     <div className="flex flex-wrap items-center gap-1.5">
                       <CampaignStatusBadge status={c.status} />
                       {c.isVerified && (
-                        <span className="text-[11px] font-semibold text-emerald-700">
+                        <span className="text-[11px] font-semibold text-blue-700">
                           Verified
                         </span>
                       )}
@@ -275,13 +275,13 @@ export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
                     onClick={() => setInspecting(c)}
                     className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 font-semibold text-slate-700 cursor-pointer"
                   >
-                    <FileSearch className="h-3.5 w-3.5 text-emerald-600" />
+                    <FileSearch className="h-3.5 w-3.5 text-blue-600" />
                     Inspect Proofs
                   </button>
 
                   <Link
                     href={`/dashboard/campaigns/${c.id}?edit=1`}
-                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 font-semibold text-emerald-800"
+                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3 font-semibold text-blue-800"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                     Edit
@@ -292,7 +292,7 @@ export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
                       type="button"
                       disabled={isBusy}
                       onClick={() => moderate(c.id, "APPROVE")}
-                      className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 font-semibold text-white disabled:opacity-50 cursor-pointer"
+                      className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-3 font-semibold text-white disabled:opacity-50 cursor-pointer"
                     >
                       <ShieldCheck className="h-3.5 w-3.5" />
                       Approve
@@ -386,7 +386,7 @@ export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
                         <div className="space-y-1">
                           <CampaignStatusBadge status={c.status} />
                           {c.isVerified && (
-                            <span className="block text-[11px] font-semibold text-emerald-700">
+                            <span className="block text-[11px] font-semibold text-blue-700">
                               Verified
                             </span>
                           )}
@@ -399,13 +399,13 @@ export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
                             onClick={() => setInspecting(c)}
                             className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
                           >
-                            <FileSearch className="h-3.5 w-3.5 text-emerald-600" />
+                            <FileSearch className="h-3.5 w-3.5 text-blue-600" />
                             Inspect Proofs
                           </button>
 
                           <Link
                             href={`/dashboard/campaigns/${c.id}?edit=1`}
-                            className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 font-semibold text-emerald-800 hover:bg-emerald-100"
+                            className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 font-semibold text-blue-800 hover:bg-blue-100"
                           >
                             <Pencil className="h-3.5 w-3.5" />
                             Edit
@@ -416,7 +416,7 @@ export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
                               type="button"
                               disabled={isBusy}
                               onClick={() => moderate(c.id, "APPROVE")}
-                              className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1.5 font-semibold text-white hover:bg-emerald-700 disabled:opacity-50 cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-1.5 font-semibold text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
                             >
                               {isBusy ? (
                                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -557,7 +557,7 @@ export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
                   <Link
                     href={`/c/${inspecting.slug}`}
                     target="_blank"
-                    className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline"
+                    className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline"
                   >
                     Open Preview Page
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -582,14 +582,14 @@ export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
                           <div className="p-4">
                             <div className="mb-2 flex items-center justify-between text-xs">
                               <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
-                                <FileText className="h-4 w-4 text-emerald-600" />
+                                <FileText className="h-4 w-4 text-blue-600" />
                                 {doc.name}
                               </span>
                               <a
                                 href={doc.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="font-semibold text-emerald-700 hover:underline"
+                                className="font-semibold text-blue-700 hover:underline"
                               >
                                 Open PDF
                               </a>
@@ -615,7 +615,7 @@ export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
                                 href={doc.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="font-semibold text-emerald-700 hover:underline"
+                                className="font-semibold text-blue-700 hover:underline"
                               >
                                 Full Size
                               </a>
@@ -665,7 +665,7 @@ export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
                 <button
                   type="button"
                   onClick={() => moderate(inspecting.id, "APPROVE")}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 cursor-pointer"
                 >
                   <ShieldCheck className="h-4 w-4" />
                   Approve &amp; Verify

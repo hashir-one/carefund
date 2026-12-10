@@ -168,8 +168,8 @@ export function CreateCampaignForm() {
       )}
 
       {optimizeNote && (
-        <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-800">
-          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+        <div className="flex items-start gap-2 rounded-xl border border-blue-200 bg-blue-50 p-3.5 text-xs text-blue-800">
+          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
           <span>{optimizeNote}</span>
         </div>
       )}
@@ -191,7 +191,7 @@ export function CreateCampaignForm() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g., Urgent Pediatric Heart Surgery for 6-Year-Old Aarav"
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
             />
           </div>
 
@@ -206,7 +206,7 @@ export function CreateCampaignForm() {
               value={patientName}
               onChange={(e) => setPatientName(e.target.value)}
               placeholder="Patient name"
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
             />
           </div>
 
@@ -218,7 +218,7 @@ export function CreateCampaignForm() {
               id="category"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
             >
               {CAMPAIGN_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -239,7 +239,7 @@ export function CreateCampaignForm() {
               value={hospitalName}
               onChange={(e) => setHospitalName(e.target.value)}
               placeholder="e.g., Apollo Hospitals"
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
             />
           </div>
 
@@ -254,7 +254,7 @@ export function CreateCampaignForm() {
               value={city}
               onChange={(e) => setCity(e.target.value)}
               placeholder="e.g., Bengaluru"
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
             />
           </div>
 
@@ -271,7 +271,7 @@ export function CreateCampaignForm() {
               step={1}
               value={targetAmount}
               onChange={(e) => setTargetAmount(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base tabular-nums focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base tabular-nums focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
             />
           </div>
 
@@ -285,7 +285,7 @@ export function CreateCampaignForm() {
               required
               value={deadline}
               onChange={(e) => setDeadline(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
             />
           </div>
         </div>
@@ -306,13 +306,13 @@ export function CreateCampaignForm() {
           </label>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             {coverImage ? (
-              <div className="relative aspect-[16/10] w-full max-w-[260px] overflow-hidden rounded-xl border border-emerald-200 bg-slate-100 shadow-sm">
+              <div className="relative aspect-[16/10] w-full max-w-[260px] overflow-hidden rounded-xl border border-blue-200 bg-slate-100 shadow-sm">
                 <img
                   src={coverImage}
                   alt="Cover preview"
                   className="h-full w-full object-cover"
                 />
-                <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-emerald-600/90 px-2 py-0.5 text-[11px] font-semibold text-white">
+                <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-blue-600/90 px-2 py-0.5 text-[11px] font-semibold text-white">
                   <CheckCircle2 className="h-3 w-3" />
                   Ready
                 </span>
@@ -324,11 +324,11 @@ export function CreateCampaignForm() {
               </div>
             )}
 
-            <label className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:border-emerald-400 hover:bg-emerald-50/40">
+            <label className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:border-blue-400 hover:bg-blue-50/40">
               {uploadingCover ? (
-                <Loader2 className="h-4 w-4 animate-spin text-emerald-600" />
+                <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
               ) : (
-                <ImagePlus className="h-4 w-4 text-emerald-600" />
+                <ImagePlus className="h-4 w-4 text-blue-600" />
               )}
               <span>
                 {uploadingCover
@@ -352,11 +352,11 @@ export function CreateCampaignForm() {
           <label className="mb-2 block text-sm font-medium text-slate-700">
             Hospital Estimate / Medical Reports / Doctor Letters *
           </label>
-          <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-dashed border-emerald-300 bg-emerald-50/50 px-4 py-2.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">
+          <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-dashed border-blue-300 bg-blue-50/50 px-4 py-2.5 text-sm font-semibold text-blue-800 hover:bg-blue-50">
             {uploadingDocs ? (
-              <Loader2 className="h-4 w-4 animate-spin text-emerald-600" />
+              <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
             ) : (
-              <Upload className="h-4 w-4 text-emerald-600" />
+              <Upload className="h-4 w-4 text-blue-600" />
             )}
             <span>
               {uploadingDocs ? "Uploading Medical Proofs..." : "Add Medical Proof Photos or PDFs"}
@@ -381,7 +381,7 @@ export function CreateCampaignForm() {
                   >
                     {isPdf ? (
                       <div className="flex aspect-[4/3] flex-col items-center justify-center p-2 text-center">
-                        <FileText className="h-7 w-7 text-emerald-600" />
+                        <FileText className="h-7 w-7 text-blue-600" />
                         <span className="mt-1 line-clamp-2 text-[11px] font-medium text-slate-700">
                           {doc.name}
                         </span>
@@ -422,7 +422,7 @@ export function CreateCampaignForm() {
           value={story}
           onChange={(e) => setStory(e.target.value)}
           placeholder="Explain the diagnosis, urgency of treatment, doctor recommendations, and how funds will be used..."
-          className="w-full rounded-xl border border-slate-200 px-3.5 py-3 text-base leading-relaxed focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+          className="w-full rounded-xl border border-slate-200 px-3.5 py-3 text-base leading-relaxed focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
         />
       </div>
 
@@ -430,7 +430,7 @@ export function CreateCampaignForm() {
         <button
           type="submit"
           disabled={submitting || uploadingCover || uploadingDocs}
-          className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 disabled:opacity-60 cursor-pointer"
+          className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-blue-700 disabled:opacity-60 cursor-pointer"
         >
           {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
           Submit for Admin Verification

@@ -37,7 +37,7 @@ export function CampaignCard({ campaign }: { campaign: CampaignCardData }) {
         <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-slate-950/55 via-slate-950/20 to-transparent" />
         <div className="absolute inset-x-3 top-3 flex flex-wrap items-center justify-between gap-2">
           {campaign.isVerified && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/95 px-2.5 py-1 text-xs font-semibold text-white shadow-sm backdrop-blur-xs">
+            <span className="inline-flex items-center gap-1 rounded-full bg-blue-600/95 px-2.5 py-1 text-xs font-semibold text-white shadow-sm backdrop-blur-xs">
               <ShieldCheck className="h-3.5 w-3.5" />
               Verified
             </span>
@@ -63,7 +63,7 @@ export function CampaignCard({ campaign }: { campaign: CampaignCardData }) {
         </div>
 
         <Link href={`/c/${campaign.slug}`} className="block">
-          <h3 className="line-clamp-2 text-base font-bold leading-snug text-slate-900 group-hover:text-emerald-700">
+          <h3 className="line-clamp-2 text-base font-bold leading-snug text-slate-900 group-hover:text-blue-700">
             {campaign.title}
           </h3>
         </Link>
@@ -87,19 +87,19 @@ export function CampaignCard({ campaign }: { campaign: CampaignCardData }) {
             </div>
             <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
               <div
-                className="h-full rounded-full bg-emerald-600 transition-all duration-500"
+                className="h-full rounded-full bg-blue-600 transition-all duration-500"
                 style={{ width: `${progress}%` }}
               />
             </div>
             <div className="mt-1.5 flex items-center justify-between text-xs text-slate-500">
-              <span className="font-semibold text-emerald-700">{progress}% funded</span>
+              <span className="font-semibold text-blue-700">{progress}% funded</span>
               <span>{daysLeft} days left</span>
             </div>
           </div>
 
           <Link
             href={`/c/${campaign.slug}`}
-            className="flex min-h-[44px] w-full items-center justify-center rounded-xl bg-emerald-600 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700"
+            className="flex min-h-[44px] w-full items-center justify-center rounded-xl bg-blue-600 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
           >
             Donate Now
           </Link>

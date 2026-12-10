@@ -68,7 +68,7 @@ export function AuthForm({ mode }: AuthFormProps) {
     <div className="mx-auto max-w-md px-4 py-12 sm:py-16">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="mb-6 flex flex-col items-center text-center">
-          <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+          <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
             <HeartPulse className="h-6 w-6" />
           </span>
           <h1 className="text-2xl font-bold text-slate-900">
@@ -102,7 +102,7 @@ export function AuthForm({ mode }: AuthFormProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Priya Sharma"
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
               />
             </div>
           )}
@@ -118,7 +118,7 @@ export function AuthForm({ mode }: AuthFormProps) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
             />
           </div>
 
@@ -134,14 +134,14 @@ export function AuthForm({ mode }: AuthFormProps) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder={mode === "register" ? "Minimum 8 characters" : "Enter your password"}
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 disabled:opacity-60 cursor-pointer"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 disabled:opacity-60 cursor-pointer"
           >
             {loading && <Loader2 className="h-4 w-4 animate-spin" />}
             {mode === "login" ? "Sign In" : "Create Account"}
@@ -152,14 +152,14 @@ export function AuthForm({ mode }: AuthFormProps) {
           {mode === "login" ? (
             <>
               Need to start a fundraiser?{" "}
-              <Link href="/register" className="font-semibold text-emerald-700 hover:underline">
+              <Link href="/register" className="font-semibold text-blue-700 hover:underline">
                 Register here
               </Link>
             </>
           ) : (
             <>
               Already have an account?{" "}
-              <Link href="/login" className="font-semibold text-emerald-700 hover:underline">
+              <Link href="/login" className="font-semibold text-blue-700 hover:underline">
                 Sign in
               </Link>
             </>

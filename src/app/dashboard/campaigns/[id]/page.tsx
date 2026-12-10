@@ -99,7 +99,7 @@ export default async function OrganizerCampaignDetailPage({
           </div>
 
           <div className="text-left sm:text-right">
-            <p className="text-2xl font-extrabold text-emerald-700 tabular-nums">
+            <p className="text-2xl font-extrabold text-blue-700 tabular-nums">
               {formatINR(campaign.raisedAmount)}
             </p>
             <p className="text-xs text-slate-500 tabular-nums">

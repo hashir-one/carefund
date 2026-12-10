@@ -38,21 +38,21 @@ export function Navbar({ session }: NavbarProps) {
 
   const navLinkClass = (active: boolean) =>
     `text-sm font-medium transition-colors ${
-      active ? "text-emerald-700" : "text-slate-600 hover:text-slate-900"
+      active ? "text-blue-700" : "text-slate-600 hover:text-slate-900"
     }`;
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm">
             <HeartPulse className="h-5 w-5" />
           </span>
           <div className="min-w-0 leading-tight">
             <span className="block truncate text-lg font-bold tracking-tight text-slate-900">
               CareFund
             </span>
-            <span className="block truncate text-[11px] font-medium text-emerald-700">
+            <span className="block truncate text-[11px] font-medium text-blue-700">
               Verified Medical Aid
             </span>
           </div>
@@ -76,7 +76,7 @@ export function Navbar({ session }: NavbarProps) {
                 href="/dashboard"
                 className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
               >
-                <LayoutDashboard className="h-4 w-4 text-emerald-600" />
+                <LayoutDashboard className="h-4 w-4 text-blue-600" />
                 Dashboard
               </Link>
 
@@ -85,7 +85,7 @@ export function Navbar({ session }: NavbarProps) {
                   href="/admin"
                   className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-800"
                 >
-                  <ShieldCheck className="h-4 w-4 text-emerald-400" />
+                  <ShieldCheck className="h-4 w-4 text-blue-400" />
                   Admin
                 </Link>
               )}
@@ -110,7 +110,7 @@ export function Navbar({ session }: NavbarProps) {
               </Link>
               <Link
                 href="/register"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
               >
                 <PlusCircle className="h-4 w-4" />
                 Start a Fundraiser
@@ -123,7 +123,7 @@ export function Navbar({ session }: NavbarProps) {
         <div className="flex items-center gap-2 md:hidden">
           <Link
             href={session ? "/dashboard/new" : "/register"}
-            className="inline-flex min-h-[38px] items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-emerald-700"
+            className="inline-flex min-h-[38px] items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-blue-700"
           >
             <PlusCircle className="h-3.5 w-3.5" />
             Start
@@ -195,7 +195,7 @@ export function Navbar({ session }: NavbarProps) {
               <Link
                 href="/register"
                 onClick={() => setMobileOpen(false)}
-                className="flex min-h-[44px] items-center justify-center rounded-xl bg-emerald-600 px-3 text-sm font-semibold text-white"
+                className="flex min-h-[44px] items-center justify-center rounded-xl bg-blue-600 px-3 text-sm font-semibold text-white"
               >
                 Register
               </Link>

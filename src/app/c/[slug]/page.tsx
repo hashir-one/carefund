@@ -161,7 +161,7 @@ export default async function CampaignDetailPage({
 
         <div className="flex flex-wrap items-center gap-2">
           {campaign.isVerified && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white">
+            <span className="inline-flex items-center gap-1 rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white">
               <ShieldCheck className="h-3.5 w-3.5" />
               Verified Medical Case
             </span>
@@ -220,7 +220,7 @@ export default async function CampaignDetailPage({
               </h1>
 
               <p className="mt-2.5 flex items-start gap-1.5 text-sm text-slate-600">
-                <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
                 <span className="min-w-0 break-words">
                   {campaign.hospitalName}, {campaign.city}
                 </span>
@@ -237,19 +237,19 @@ export default async function CampaignDetailPage({
                       raised of {formatINR(campaign.targetAmount)} goal
                     </span>
                   </div>
-                  <span className="text-sm font-bold text-emerald-700">{progress}% funded</span>
+                  <span className="text-sm font-bold text-blue-700">{progress}% funded</span>
                 </div>
 
                 <div className="mt-3 h-3 w-full overflow-hidden rounded-full bg-slate-200">
                   <div
-                    className="h-full rounded-full bg-emerald-600 transition-all duration-700"
+                    className="h-full rounded-full bg-blue-600 transition-all duration-700"
                     style={{ width: `${progress}%` }}
                   />
                 </div>
 
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs font-medium text-slate-600">
                   <span className="inline-flex items-center gap-1.5">
-                    <Users className="h-4 w-4 text-emerald-600" />
+                    <Users className="h-4 w-4 text-blue-600" />
                     {campaign.donations.length}{" "}
                     {campaign.donations.length === 1 ? "supporter" : "supporters"}
                   </span>

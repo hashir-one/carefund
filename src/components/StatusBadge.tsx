@@ -5,7 +5,7 @@ export function CampaignStatusBadge({ status }: { status: CampaignStatus }) {
   switch (status) {
     case "ACTIVE":
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
+        <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 ring-1 ring-inset ring-blue-600/20">
           <CheckCircle2 className="h-3.5 w-3.5" />
           Active
         </span>
@@ -26,7 +26,7 @@ export function CampaignStatusBadge({ status }: { status: CampaignStatus }) {
       );
     case "COMPLETED":
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-teal-700 ring-1 ring-inset ring-teal-600/20">
+        <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-sky-700 ring-1 ring-inset ring-sky-600/20">
           <CheckCircle2 className="h-3.5 w-3.5" />
           Completed
         </span>
@@ -45,7 +45,7 @@ export function DonationStatusBadge({ status }: { status: DonationStatus }) {
   switch (status) {
     case "CAPTURED":
       return (
-        <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
+        <span className="inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700 ring-1 ring-inset ring-blue-600/20">
           Captured
         </span>
       );
@@ -66,7 +66,7 @@ export function DonationStatusBadge({ status }: { status: DonationStatus }) {
 
 export function VerifiedBadge() {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-semibold text-white shadow-sm">
+    <span className="inline-flex items-center gap-1 rounded-full bg-blue-600 px-2.5 py-0.5 text-xs font-semibold text-white shadow-sm">
       <ShieldCheck className="h-3.5 w-3.5" />
       Verified Medical Case
     </span>

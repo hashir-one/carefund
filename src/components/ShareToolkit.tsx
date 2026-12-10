@@ -116,20 +116,20 @@ export function ShareToolkit({
       ctx.fillRect(0, 0, 1080, 1920);
 
       // Top Header Banner
-      ctx.fillStyle = "#064e3b";
+      ctx.fillStyle = "#1e3a8a";
       ctx.fillRect(0, 0, 1080, 210);
 
       ctx.fillStyle = "#ffffff";
       ctx.font = "bold 54px sans-serif";
       ctx.fillText("CareFund", 72, 105);
 
-      ctx.fillStyle = "#a7f3d0";
+      ctx.fillStyle = "#bfdbfe";
       ctx.font = "600 28px sans-serif";
       ctx.fillText("VERIFIED MEDICAL & HOSPITAL FUNDRAISER", 72, 155);
 
       if (isVerified) {
         drawRoundedRect(ctx, 730, 68, 278, 68, 34);
-        ctx.fillStyle = "#10b981";
+        ctx.fillStyle = "#2563eb";
         ctx.fill();
         ctx.fillStyle = "#ffffff";
         ctx.font = "bold 28px sans-serif";
@@ -153,7 +153,7 @@ export function ShareToolkit({
       ctx.save();
       drawRoundedRect(ctx, imgX, imgY, imgW, imgH, 28);
       ctx.clip();
-      ctx.fillStyle = "#0f766e";
+      ctx.fillStyle = "#1d4ed8";
       ctx.fillRect(imgX, imgY, imgW, imgH);
 
       try {
@@ -187,7 +187,7 @@ export function ShareToolkit({
       const daysLeft = getDaysLeft(deadline);
       const pillText = daysLeft <= 7 ? `URGENT • ${daysLeft} DAYS LEFT` : `${daysLeft} DAYS LEFT`;
       drawRoundedRect(ctx, 96, 868, 360, 54, 27);
-      ctx.fillStyle = daysLeft <= 7 ? "#dc2626" : "#059669";
+      ctx.fillStyle = daysLeft <= 7 ? "#dc2626" : "#2563eb";
       ctx.fill();
       ctx.fillStyle = "#ffffff";
       ctx.font = "bold 25px sans-serif";
@@ -213,7 +213,7 @@ export function ShareToolkit({
       const progY = 1280;
       const pct = getProgressPercent(raisedAmount, targetAmount);
 
-      ctx.fillStyle = "#059669";
+      ctx.fillStyle = "#2563eb";
       ctx.font = "bold 52px sans-serif";
       ctx.fillText(formatINR(raisedAmount), 96, progY);
 
@@ -228,21 +228,21 @@ export function ShareToolkit({
 
       const fillWidth = Math.max(32, Math.round((888 * pct) / 100));
       drawRoundedRect(ctx, 96, progY + 78, fillWidth, 32, 16);
-      ctx.fillStyle = "#059669";
+      ctx.fillStyle = "#2563eb";
       ctx.fill();
 
       // QR Code Footer Box
       drawRoundedRect(ctx, 96, 1435, 888, 360, 28);
-      ctx.fillStyle = "#ecfdf5";
+      ctx.fillStyle = "#eff6ff";
       ctx.fill();
       ctx.lineWidth = 2;
-      ctx.strokeStyle = "#a7f3d0";
+      ctx.strokeStyle = "#bfdbfe";
       ctx.stroke();
 
       const qrDataUrl = await QRCode.toDataURL(liveUrl, {
         width: 280,
         margin: 1,
-        color: { dark: "#064e3b", light: "#ffffff" },
+        color: { dark: "#1e3a8a", light: "#ffffff" },
       });
 
       const qrImg = new Image();
@@ -257,11 +257,11 @@ export function ShareToolkit({
       ctx.fill();
       ctx.drawImage(qrImg, 132, 1475, 280, 280);
 
-      ctx.fillStyle = "#064e3b";
+      ctx.fillStyle = "#1e3a8a";
       ctx.font = "bold 40px sans-serif";
       ctx.fillText("Scan to Donate Now", 450, 1555);
 
-      ctx.fillStyle = "#047857";
+      ctx.fillStyle = "#1d4ed8";
       ctx.font = "600 28px sans-serif";
       ctx.fillText("UPI • GPay • PhonePe • Paytm • Cards", 450, 1612);
 
@@ -290,7 +290,7 @@ export function ShareToolkit({
       className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
     >
       <div className="mb-3 flex items-center gap-2">
-        <Share2 className="h-4 w-4 text-emerald-600" />
+        <Share2 className="h-4 w-4 text-blue-600" />
         <h3 className="text-sm font-bold text-slate-900">Share This Fundraiser</h3>
       </div>
       <p className="mb-4 text-xs text-slate-500">
@@ -302,7 +302,7 @@ export function ShareToolkit({
           href={`https://wa.me/?text=${whatsappText}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#16a34a] py-2.5 text-sm font-semibold text-white hover:bg-[#15803d]"
+          className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-sky-600 py-2.5 text-sm font-semibold text-white hover:bg-sky-700"
         >
           <MessageCircle className="h-4 w-4" />
           Share on WhatsApp
@@ -315,8 +315,8 @@ export function ShareToolkit({
         >
           {copied ? (
             <>
-              <Check className="h-4 w-4 text-emerald-600" />
-              <span className="text-emerald-700">Campaign Link Copied</span>
+              <Check className="h-4 w-4 text-blue-600" />
+              <span className="text-blue-700">Campaign Link Copied</span>
             </>
           ) : (
             <>
@@ -330,7 +330,7 @@ export function ShareToolkit({
           type="button"
           onClick={handleDownloadPoster}
           disabled={generating}
-          className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 py-2.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-100 disabled:opacity-60 cursor-pointer"
+          className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 py-2.5 text-sm font-semibold text-blue-800 hover:bg-blue-100 disabled:opacity-60 cursor-pointer"
         >
           {generating ? (
             <Loader2 className="h-4 w-4 animate-spin" />

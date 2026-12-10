@@ -55,7 +55,7 @@ export default async function DashboardPage() {
 
         <Link
           href="/dashboard/new"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
         >
           <PlusCircle className="h-4 w-4" />
           New Fundraiser
@@ -66,7 +66,7 @@ export default async function DashboardPage() {
       <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
               <HeartHandshake className="h-5 w-5" />
             </span>
             <div>
@@ -80,7 +80,7 @@ export default async function DashboardPage() {
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
               <Activity className="h-5 w-5" />
             </span>
             <div>
@@ -97,7 +97,7 @@ export default async function DashboardPage() {
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
               <Users className="h-5 w-5" />
             </span>
             <div>
@@ -117,7 +117,7 @@ export default async function DashboardPage() {
           </p>
           <Link
             href="/dashboard/new"
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
           >
             <PlusCircle className="h-4 w-4" />
             Create Your First Fundraiser
@@ -171,7 +171,7 @@ export default async function DashboardPage() {
                     </Link>
                     <Link
                       href={`/dashboard/campaigns/${c.id}?edit=1`}
-                      className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
+                      className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-800 hover:bg-blue-100"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                       Edit

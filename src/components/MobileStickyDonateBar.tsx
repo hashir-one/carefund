@@ -28,7 +28,7 @@ export function MobileStickyDonateBar({
           <p className="truncate text-sm font-extrabold text-slate-900 tabular-nums">
             {formatINR(raisedAmount)}
           </p>
-          <p className="text-[11px] font-medium text-emerald-700">{progressPercent}% funded</p>
+          <p className="text-[11px] font-medium text-blue-700">{progressPercent}% funded</p>
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
@@ -46,7 +46,7 @@ export function MobileStickyDonateBar({
             <button
               type="button"
               onClick={() => scrollToElement("donate-card")}
-              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 cursor-pointer"
+              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-4 text-xs font-bold text-white shadow-sm hover:bg-blue-700 cursor-pointer"
             >
               <Heart className="h-3.5 w-3.5" />
               Donate Now

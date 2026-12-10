@@ -127,7 +127,7 @@ export function BrowserGuard() {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-2 inline-flex min-h-[40px] items-center justify-center rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 cursor-pointer"
+              className="mt-2 inline-flex min-h-[40px] items-center justify-center rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 cursor-pointer"
             >
               Reload Page
             </button>

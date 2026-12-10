@@ -76,12 +76,12 @@ export default async function HomePage({
   return (
     <div>
       {/* Hero Section */}
-      <section className="border-b border-slate-200 bg-gradient-to-br from-white via-emerald-50/40 to-slate-100">
+      <section className="border-b border-slate-200 bg-gradient-to-br from-white via-blue-50/40 to-slate-100">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="min-w-0 lg:col-span-6 space-y-4 sm:space-y-5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
-                <ShieldCheck className="h-4 w-4 text-emerald-600" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-800">
+                <ShieldCheck className="h-4 w-4 text-blue-600" />
                 Verified against hospital estimates &amp; medical proofs
               </div>
               <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[42px] lg:leading-[1.15]">
@@ -96,7 +96,7 @@ export default async function HomePage({
               <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
                 <Link
                   href="/dashboard/new"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
                 >
                   Start a Fundraiser
                   <ArrowRight className="h-4 w-4" />
@@ -113,7 +113,7 @@ export default async function HomePage({
               <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3">
                 <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-xs">
                   <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-                    <HeartHandshake className="h-4 w-4 text-emerald-600" />
+                    <HeartHandshake className="h-4 w-4 text-blue-600" />
                     <span>Aid Raised</span>
                   </div>
                   <p className="mt-1 text-base font-bold text-slate-900 tabular-nums sm:text-lg">
@@ -123,7 +123,7 @@ export default async function HomePage({
 
                 <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-xs">
                   <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-                    <FileCheck2 className="h-4 w-4 text-emerald-600" />
+                    <FileCheck2 className="h-4 w-4 text-blue-600" />
                     <span>Donations</span>
                   </div>
                   <p className="mt-1 text-base font-bold text-slate-900 tabular-nums sm:text-lg">
@@ -133,7 +133,7 @@ export default async function HomePage({
 
                 <div className="col-span-2 rounded-xl border border-slate-200 bg-white p-3 shadow-xs sm:col-span-1">
                   <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-                    <Zap className="h-4 w-4 text-emerald-600" />
+                    <Zap className="h-4 w-4 text-blue-600" />
                     <span>Live Updates</span>
                   </div>
                   <p className="mt-1 text-sm font-bold text-slate-900">UPI &amp; Receipts</p>
@@ -154,14 +154,14 @@ export default async function HomePage({
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/75 via-slate-950/35 to-transparent" />
                 <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-2 text-white">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-blue-300">
                       Direct Hospital Accountability
                     </p>
                     <p className="text-sm font-bold sm:text-base">
                       Every proof inspected before going live
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/95 px-3 py-1 text-xs font-semibold text-white shadow">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-blue-600/95 px-3 py-1 text-xs font-semibold text-white shadow">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     100% Verified
                   </span>
@@ -211,7 +211,7 @@ export default async function HomePage({
               </Link>
               <Link
                 href="/dashboard/new"
-                className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+                className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
               >
                 Start a Fundraiser
               </Link>

@@ -181,7 +181,7 @@ export function OrganizerCampaignManager({
                 type="button"
                 disabled={actionLoading}
                 onClick={() => handleStatusAction("RESUME")}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
               >
                 <PlayCircle className="h-4 w-4" />
                 Resume Fundraiser
@@ -229,8 +229,8 @@ export function OrganizerCampaignManager({
           )}
 
           {updateMsg && (
-            <div className="mt-3 flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+            <div className="mt-3 flex items-start gap-2 rounded-xl border border-blue-200 bg-blue-50 p-3 text-xs text-blue-800">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
               <span>{updateMsg}</span>
             </div>
           )}
@@ -248,7 +248,7 @@ export function OrganizerCampaignManager({
                 value={updateTitle}
                 onChange={(e) => setUpdateTitle(e.target.value)}
                 placeholder="e.g., ICU Admission & Pharmacy Bill Settled"
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-base focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
               />
             </div>
 
@@ -264,7 +264,7 @@ export function OrganizerCampaignManager({
                 value={updateContent}
                 onChange={(e) => setUpdateContent(e.target.value)}
                 placeholder="Share patient recovery status and breakdown of expenses..."
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-base focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
               />
             </div>
 
@@ -273,11 +273,11 @@ export function OrganizerCampaignManager({
                 Hospital Receipt / Bill Image (Optional)
               </label>
               <div className="flex flex-wrap items-center gap-3">
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3.5 py-2 text-xs font-medium text-slate-700 hover:border-emerald-400">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3.5 py-2 text-xs font-medium text-slate-700 hover:border-blue-400">
                   {uploadingReceipt ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-600" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-600" />
                   ) : (
-                    <Receipt className="h-3.5 w-3.5 text-emerald-600" />
+                    <Receipt className="h-3.5 w-3.5 text-blue-600" />
                   )}
                   <span>{receiptUrl ? "Replace Receipt" : "Upload Receipt"}</span>
                   <input
@@ -288,7 +288,7 @@ export function OrganizerCampaignManager({
                   />
                 </label>
                 {receiptUrl && (
-                  <span className="text-xs font-medium text-emerald-700">Receipt attached</span>
+                  <span className="text-xs font-medium text-blue-700">Receipt attached</span>
                 )}
               </div>
             </div>
@@ -296,7 +296,7 @@ export function OrganizerCampaignManager({
             <button
               type="submit"
               disabled={postingUpdate || uploadingReceipt}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60 cursor-pointer"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60 cursor-pointer"
             >
               {postingUpdate && <Loader2 className="h-4 w-4 animate-spin" />}
               Publish Update
@@ -331,7 +331,7 @@ export function OrganizerCampaignManager({
                       href={u.receiptImage}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline"
+                      className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline"
                     >
                       <Receipt className="h-3.5 w-3.5" />
                       Open Attached Receipt

@@ -186,7 +186,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-emerald-700 cursor-pointer"
+        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 cursor-pointer"
       >
         <Pencil className="h-3.5 w-3.5" />
         Edit Details
@@ -233,8 +233,8 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
               )}
 
               {savedNotice && (
-                <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                <div className="flex items-start gap-2 rounded-xl border border-blue-200 bg-blue-50 p-3 text-xs text-blue-800">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
                   <span>{savedNotice}</span>
                 </div>
               )}
@@ -251,7 +251,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                     maxLength={160}
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
                   />
                 </div>
 
@@ -264,7 +264,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                     required
                     value={patientName}
                     onChange={(e) => setPatientName(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
                   />
                 </div>
 
@@ -275,7 +275,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
                   >
                     {CAMPAIGN_CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>
@@ -294,7 +294,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                     required
                     value={hospitalName}
                     onChange={(e) => setHospitalName(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
                   />
                 </div>
 
@@ -307,7 +307,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                     required
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
                   />
                 </div>
 
@@ -323,7 +323,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                     step={1}
                     value={targetAmount}
                     onChange={(e) => setTargetAmount(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base tabular-nums focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base tabular-nums focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
                   />
                 </div>
 
@@ -336,7 +336,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                     required
                     value={deadline}
                     onChange={(e) => setDeadline(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
                   />
                 </div>
               </div>
@@ -354,9 +354,9 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                   />
                   <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
                     {uploadingCover ? (
-                      <Loader2 className="h-4 w-4 animate-spin text-emerald-600" />
+                      <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
                     ) : (
-                      <ImagePlus className="h-4 w-4 text-emerald-600" />
+                      <ImagePlus className="h-4 w-4 text-blue-600" />
                     )}
                     <span>{uploadingCover ? "Uploading..." : "Replace Cover Photo"}</span>
                     <input
@@ -375,7 +375,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                   <label className="block text-xs font-semibold text-slate-700">
                     Medical Proof Documents ({medicalDocs.length})
                   </label>
-                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100">
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-800 hover:bg-blue-100">
                     {uploadingDocs ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     ) : (
@@ -400,7 +400,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                     >
                       {doc.mimeType === "application/pdf" ? (
                         <div className="flex aspect-[4/3] flex-col items-center justify-center p-2 text-center">
-                          <FileText className="h-6 w-6 text-emerald-600" />
+                          <FileText className="h-6 w-6 text-blue-600" />
                           <span className="mt-1 line-clamp-1 text-[10px] text-slate-700">
                             {doc.name}
                           </span>
@@ -441,7 +441,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                   minLength={30}
                   value={story}
                   onChange={(e) => setStory(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base leading-relaxed focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
+                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base leading-relaxed focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
                 />
               </div>
 
@@ -469,7 +469,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                 <button
                   type="submit"
                   disabled={saving || uploadingCover || uploadingDocs}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-5 py-2 text-xs font-bold text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
                 >
                   {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   Save Changes
