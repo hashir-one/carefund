@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { FormEvent, useState } from "react";
+import { FormEvent, useCallback, useEffect, useState } from "react";
 import {
   AlertCircle,
   CheckCircle2,
@@ -9,6 +9,7 @@ import {
   IndianRupee,
   Loader2,
   Lock,
+  RefreshCw,
 } from "lucide-react";
 import type { CampaignStatus } from "@prisma/client";
 import { formatINR } from "@/lib/format";
@@ -39,6 +40,7 @@ declare global {
 }
 
 const PRESET_AMOUNTS = [500, 1000, 2500, 5000];
+const PENDING_ORDER_STORAGE_KEY = "carefund_pending_order";
 
 function loadRazorpayScript(): Promise<boolean> {
   return new Promise((resolve) => {
@@ -63,8 +65,17 @@ function loadRazorpayScript(): Promise<boolean> {
   });
 }
 
+function isMobileBrowser(): boolean {
+  if (typeof window === "undefined") return false;
+  return (
+    window.matchMedia("(max-width: 768px)").matches ||
+    /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+  );
+}
+
 interface DonationCardProps {
   campaignId: string;
+  campaignSlug: string;
   campaignTitle: string;
   campaignStatus: CampaignStatus;
   isTestMode: boolean;
@@ -72,6 +83,7 @@ interface DonationCardProps {
 
 export function DonationCard({
   campaignId,
+  campaignSlug,
   campaignTitle,
   campaignStatus,
   isTestMode,
@@ -84,6 +96,8 @@ export function DonationCard({
   const [isAnonymous, setIsAnonymous] = useState(false);
 
   const [processing, setProcessing] = useState(false);
+  const [checkingStatus, setCheckingStatus] = useState(false);
+  const [activeOrderId, setActiveOrderId] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [infoNotice, setInfoNotice] = useState("");
   const [receipt, setReceipt] = useState<{
@@ -91,6 +105,108 @@ export function DonationCard({
     paymentId: string;
     orderId: string;
   } | null>(null);
+
+  const checkOrderStatus = useCallback(
+    async (orderId: string, silent = false) => {
+      if (!orderId) return;
+      if (!silent) setCheckingStatus(true);
+      try {
+        const res = await fetch("/api/donations/status", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ orderId }),
+        });
+        const data = await res.json();
+        if (!res.ok) return;
+
+        if (data.status === "CAPTURED") {
+          sessionStorage.removeItem(PENDING_ORDER_STORAGE_KEY);
+          setActiveOrderId(null);
+          setProcessing(false);
+          setError("");
+          setInfoNotice("");
+          setReceipt({
+            amount: data.amount,
+            paymentId: data.paymentId || orderId,
+            orderId,
+          });
+          router.refresh();
+        } else if (data.status === "FAILED") {
+          sessionStorage.removeItem(PENDING_ORDER_STORAGE_KEY);
+          setActiveOrderId(null);
+          setProcessing(false);
+          setError(data.reason || "Payment did not complete.");
+        } else if (!silent) {
+          setInfoNotice(
+            "Payment is still pending. If you tapped GPay/PhonePe in Test Mode, close that and enter success@razorpay under UPI ID / Number instead."
+          );
+        }
+      } finally {
+        if (!silent) setCheckingStatus(false);
+      }
+    },
+    [router]
+  );
+
+  // Hydrate mobile redirect callback params (?payment=success|failed) or pending app-switch order
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const paymentState = params.get("payment");
+
+    if (paymentState === "success") {
+      const amount = Number(params.get("amount")) || 0;
+      const paymentId = params.get("paymentId") || "";
+      const orderId = params.get("orderId") || "";
+      sessionStorage.removeItem(PENDING_ORDER_STORAGE_KEY);
+      setActiveOrderId(null);
+      setProcessing(false);
+      setError("");
+      setReceipt({ amount, paymentId, orderId });
+      router.refresh();
+      window.history.replaceState({}, "", `/c/${campaignSlug}`);
+      return;
+    }
+
+    if (paymentState === "failed") {
+      const reason = params.get("reason") || "Payment was not completed.";
+      sessionStorage.removeItem(PENDING_ORDER_STORAGE_KEY);
+      setActiveOrderId(null);
+      setProcessing(false);
+      setError(reason);
+      window.history.replaceState({}, "", `/c/${campaignSlug}`);
+      return;
+    }
+
+    try {
+      const raw = sessionStorage.getItem(PENDING_ORDER_STORAGE_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw) as { orderId?: string; campaignId?: string };
+        if (saved.orderId && saved.campaignId === campaignId) {
+          setActiveOrderId(saved.orderId);
+          void checkOrderStatus(saved.orderId, true);
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, [campaignId, campaignSlug, checkOrderStatus, router]);
+
+  // Reconcile automatically when mobile browser returns from UPI app-switch
+  useEffect(() => {
+    if (!activeOrderId) return;
+    const onResume = () => {
+      if (document.visibilityState === "visible") {
+        void checkOrderStatus(activeOrderId, true);
+      }
+    };
+    document.addEventListener("visibilitychange", onResume);
+    window.addEventListener("focus", onResume);
+    return () => {
+      document.removeEventListener("visibilitychange", onResume);
+      window.removeEventListener("focus", onResume);
+    };
+  }, [activeOrderId, checkOrderStatus]);
 
   const numericAmount = Number(amountInput);
   const isActive = campaignStatus === "ACTIVE";
@@ -140,6 +256,17 @@ export function DonationCard({
         return;
       }
 
+      const orderId = (orderData.orderId || orderData.order_id) as string;
+      setActiveOrderId(orderId);
+      try {
+        sessionStorage.setItem(
+          PENDING_ORDER_STORAGE_KEY,
+          JSON.stringify({ orderId, campaignId })
+        );
+      } catch {
+        // Ignore storage errors
+      }
+
       const razorpayKey = orderData.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "";
       if (!razorpayKey) {
         setError("Razorpay Key ID is not configured.");
@@ -147,13 +274,16 @@ export function DonationCard({
         return;
       }
 
-      const rzp = new window.Razorpay({
+      const mobile = isMobileBrowser();
+      const origin = window.location.origin;
+
+      const options: Record<string, unknown> = {
         key: razorpayKey,
         amount: orderData.amount,
         currency: orderData.currency || "INR",
         name: "CareFund",
         description: campaignTitle.slice(0, 120),
-        order_id: orderData.orderId || orderData.order_id,
+        order_id: orderId,
         prefill: {
           name: isAnonymous ? "Well-wisher" : donorName.trim(),
           email: donorEmail.trim() || undefined,
@@ -166,12 +296,26 @@ export function DonationCard({
           color: "#059669",
         },
         modal: {
+          backdropclose: false,
+          escape: true,
           ondismiss: () => {
             setProcessing(false);
-            setInfoNotice("Payment checkout was closed before completion. No amount was charged.");
+            setInfoNotice(
+              "Checkout closed before completion. If you already paid, tap 'Check Status' below."
+            );
+            void checkOrderStatus(orderId, true);
           },
         },
-        handler: async (response: RazorpayHandlerResponse) => {
+      };
+
+      if (mobile) {
+        // Server redirect survives mobile browser tab suspension during UPI app switches
+        options.callback_url = `${origin}/api/donations/callback?slug=${encodeURIComponent(
+          campaignSlug
+        )}`;
+        options.redirect = true;
+      } else {
+        options.handler = async (response: RazorpayHandlerResponse) => {
           try {
             const verifyRes = await fetch("/api/donations/verify", {
               method: "POST",
@@ -190,6 +334,8 @@ export function DonationCard({
               return;
             }
 
+            sessionStorage.removeItem(PENDING_ORDER_STORAGE_KEY);
+            setActiveOrderId(null);
             setReceipt({
               amount: numericAmount,
               paymentId: response.razorpay_payment_id,
@@ -199,19 +345,22 @@ export function DonationCard({
             router.refresh();
           } catch {
             setError(
-              "Payment completed, but verification confirmation timed out. Webhook tracking will reconcile it shortly."
+              "Payment completed, but confirmation timed out. Tap 'Check Status' to reconcile."
             );
           } finally {
             setProcessing(false);
           }
-        },
-      });
+        };
+      }
 
+      const rzp = new window.Razorpay(options);
       rzp.on("payment.failed", (failureResp: RazorpayFailureResponse) => {
         const desc =
           failureResp?.error?.description ||
           failureResp?.error?.reason ||
           "Payment failed inside Razorpay Checkout.";
+        sessionStorage.removeItem(PENDING_ORDER_STORAGE_KEY);
+        setActiveOrderId(null);
         setError(`Payment Failed: ${desc}`);
         setProcessing(false);
       });
@@ -224,7 +373,10 @@ export function DonationCard({
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+    <div
+      id="donate-card"
+      className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+    >
       <div className="mb-4 flex items-center justify-between">
         <h3 className="text-lg font-bold text-slate-900">Contribute to Care</h3>
         <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
@@ -237,11 +389,18 @@ export function DonationCard({
         <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
           <div className="flex items-start gap-2">
             <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
-            <div>
+            <div className="space-y-1">
               <p className="font-semibold">Razorpay Test Mode Active</p>
-              <p className="mt-0.5 text-amber-800">
-                Use UPI ID <code className="rounded bg-amber-100 px-1 font-mono font-semibold">success@razorpay</code>{" "}
-                to simulate a successful payment (or <code className="rounded bg-amber-100 px-1 font-mono">failure@razorpay</code> to test failure).
+              <p className="text-amber-800">
+                Enter UPI ID{" "}
+                <code className="rounded bg-amber-100 px-1 font-mono font-semibold">
+                  success@razorpay
+                </code>{" "}
+                or use Test Card / Netbanking.
+              </p>
+              <p className="text-[11px] font-medium text-amber-900">
+                On phones: avoid tapping real GPay / PhonePe app buttons in Test Mode—real UPI apps
+                cannot complete sandbox orders. Choose <strong>UPI ID / Number</strong> instead.
               </p>
             </div>
           </div>
@@ -273,10 +432,14 @@ export function DonationCard({
               <div className="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
                 <div className="space-y-1">
-                  <p className="font-bold">Thank you! {formatINR(receipt.amount)} received</p>
-                  <p className="text-xs text-emerald-800 font-mono">
-                    Payment ID: {receipt.paymentId}
+                  <p className="font-bold">
+                    Thank you! {receipt.amount ? formatINR(receipt.amount) : "Donation"} received
                   </p>
+                  {receipt.paymentId && (
+                    <p className="break-all text-xs text-emerald-800 font-mono">
+                      Payment ID: {receipt.paymentId}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
@@ -290,8 +453,34 @@ export function DonationCard({
           )}
 
           {infoNotice && (
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
               {infoNotice}
+            </div>
+          )}
+
+          {activeOrderId && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs">
+              <span className="text-slate-600">Returned from UPI app?</span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={checkingStatus}
+                  onClick={() => void checkOrderStatus(activeOrderId, false)}
+                  className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1.5 font-semibold text-white hover:bg-slate-800 disabled:opacity-50 cursor-pointer"
+                >
+                  <RefreshCw className={`h-3 w-3 ${checkingStatus ? "animate-spin" : ""}`} />
+                  Check Status
+                </button>
+                {processing && (
+                  <button
+                    type="button"
+                    onClick={() => setProcessing(false)}
+                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-medium text-slate-600 hover:bg-slate-100 cursor-pointer"
+                  >
+                    Reset
+                  </button>
+                )}
+              </div>
             </div>
           )}
 
@@ -307,9 +496,9 @@ export function DonationCard({
                     key={preset}
                     type="button"
                     onClick={() => setAmountInput(String(preset))}
-                    className={`rounded-xl border py-2 text-sm font-semibold transition-colors cursor-pointer tabular-nums ${
+                    className={`min-h-[44px] rounded-xl border py-2 text-sm font-semibold transition-colors cursor-pointer tabular-nums ${
                       selected
-                        ? "border-emerald-600 bg-emerald-50 text-emerald-800"
+                        ? "border-emerald-600 bg-emerald-50 text-emerald-800 shadow-xs"
                         : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
                     }`}
                   >
@@ -323,13 +512,14 @@ export function DonationCard({
               <IndianRupee className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
                 type="number"
+                inputMode="numeric"
                 min={10}
                 step={1}
                 required
                 value={amountInput}
                 onChange={(e) => setAmountInput(e.target.value)}
                 placeholder="Enter custom INR amount (min ₹10)"
-                className="w-full rounded-xl border border-slate-200 py-2.5 pl-9 pr-3.5 text-sm font-semibold text-slate-900 tabular-nums focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                className="min-h-[44px] w-full rounded-xl border border-slate-200 py-2.5 pl-9 pr-3.5 text-sm font-semibold text-slate-900 tabular-nums focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
               />
             </div>
           </div>
@@ -344,8 +534,10 @@ export function DonationCard({
               required={!isAnonymous}
               value={donorName}
               onChange={(e) => setDonorName(e.target.value)}
-              placeholder={isAnonymous ? "Optional — shown publicly as Well-wisher" : "Enter full name"}
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              placeholder={
+                isAnonymous ? "Optional — shown publicly as Well-wisher" : "Enter full name"
+              }
+              className="min-h-[44px] w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
             />
           </div>
 
@@ -359,7 +551,7 @@ export function DonationCard({
               value={donorEmail}
               onChange={(e) => setDonorEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              className="min-h-[44px] w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
             />
           </div>
 
@@ -378,7 +570,7 @@ export function DonationCard({
             />
           </div>
 
-          <label className="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer select-none">
+          <label className="flex min-h-[40px] items-center gap-2.5 text-sm text-slate-700 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={isAnonymous}
@@ -391,12 +583,16 @@ export function DonationCard({
           <button
             type="submit"
             disabled={processing}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:opacity-60 cursor-pointer"
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:opacity-60 cursor-pointer"
           >
             {processing && <Loader2 className="h-4 w-4 animate-spin" />}
             {processing
               ? "Opening Razorpay Checkout..."
-              : `Pay ${Number.isFinite(numericAmount) && numericAmount >= 10 ? formatINR(numericAmount) : ""} via UPI / Card`}
+              : `Pay ${
+                  Number.isFinite(numericAmount) && numericAmount >= 10
+                    ? formatINR(numericAmount)
+                    : ""
+                } via UPI / Card`}
           </button>
         </form>
       )}

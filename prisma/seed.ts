@@ -9,28 +9,38 @@ function resolveUploadDir(): string {
   return path.resolve(process.env.UPLOAD_DIR || "/app/uploads");
 }
 
-function ensureSampleAssets(): { coverUrl: string; docUrl: string } {
+function ensureSampleAssets(): { coverUrl: string; docUrl: string; docSize: number } {
   const uploadDir = resolveUploadDir();
   const sampleDestDir = path.join(uploadDir, "samples");
   fs.mkdirSync(sampleDestDir, { recursive: true });
 
-  const files = ["campaign-cover.png", "medical-estimate.png"];
+  const files = ["campaign-cover.jpg", "medical-estimate.jpg"];
+  let docSize = 0;
+
   for (const filename of files) {
     const src = path.join(process.cwd(), "public", "samples", filename);
     const dest = path.join(sampleDestDir, filename);
-    if (fs.existsSync(src) && !fs.existsSync(dest)) {
-      fs.copyFileSync(src, dest);
+    if (fs.existsSync(src)) {
+      const srcStat = fs.statSync(src);
+      const needsCopy = !fs.existsSync(dest) || fs.statSync(dest).size !== srcStat.size;
+      if (needsCopy) {
+        fs.copyFileSync(src, dest);
+      }
+      if (filename === "medical-estimate.jpg") {
+        docSize = srcStat.size;
+      }
     }
   }
 
   return {
-    coverUrl: "/api/uploads/samples/campaign-cover.png",
-    docUrl: "/api/uploads/samples/medical-estimate.png",
+    coverUrl: "/api/uploads/samples/campaign-cover.jpg",
+    docUrl: "/api/uploads/samples/medical-estimate.jpg",
+    docSize,
   };
 }
 
 async function main() {
-  const { coverUrl, docUrl } = ensureSampleAssets();
+  const { coverUrl, docUrl, docSize } = ensureSampleAssets();
 
   const adminEmail = (process.env.ADMIN_EMAIL || "admin@carefund.org").trim().toLowerCase();
   const adminPassword = process.env.ADMIN_PASSWORD || "Admin@123456";
@@ -64,9 +74,29 @@ async function main() {
   const deadline = new Date(Date.now() + 18 * 24 * 60 * 60 * 1000);
   const campaignSlug = "aarav-pediatric-cardiac-surgery";
 
+  const sampleMedicalDocs = [
+    {
+      url: docUrl,
+      name: "Hospital_Surgical_Estimate_Narayana.jpg",
+      mimeType: "image/jpeg",
+      size: docSize,
+    },
+  ];
+
+  const existingCampaign = await prisma.campaign.findUnique({
+    where: { slug: campaignSlug },
+    select: { id: true, coverImage: true },
+  });
+
   const campaign = await prisma.campaign.upsert({
     where: { slug: campaignSlug },
-    update: {},
+    update:
+      existingCampaign?.coverImage === "/api/uploads/samples/campaign-cover.png"
+        ? {
+            coverImage: coverUrl,
+            medicalDocs: sampleMedicalDocs,
+          }
+        : {},
     create: {
       userId: organizer.id,
       slug: campaignSlug,
@@ -84,14 +114,7 @@ async function main() {
       raisedAmount: 145000,
       deadline,
       coverImage: coverUrl,
-      medicalDocs: [
-        {
-          url: docUrl,
-          name: "Hospital_Surgical_Estimate_Narayana.png",
-          mimeType: "image/png",
-          size: 9815,
-        },
-      ],
+      medicalDocs: sampleMedicalDocs,
       status: CampaignStatus.ACTIVE,
       isVerified: true,
     },
@@ -131,9 +154,17 @@ async function main() {
     },
   });
 
+  const existingUpdate = await prisma.campaignUpdate.findUnique({
+    where: { id: "upd_seed_carefund_001" },
+    select: { receiptImage: true },
+  });
+
   await prisma.campaignUpdate.upsert({
     where: { id: "upd_seed_carefund_001" },
-    update: {},
+    update:
+      existingUpdate?.receiptImage === "/api/uploads/samples/medical-estimate.png"
+        ? { receiptImage: docUrl }
+        : {},
     create: {
       id: "upd_seed_carefund_001",
       campaignId: campaign.id,

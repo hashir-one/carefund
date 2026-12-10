@@ -4,13 +4,16 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import {
   AlertCircle,
+  CheckCircle2,
   FileText,
   ImagePlus,
   Loader2,
+  Sparkles,
   Trash2,
   Upload,
 } from "lucide-react";
 import { CAMPAIGN_CATEGORIES, type MedicalDocItem } from "@/lib/format";
+import { prepareUploadFile } from "@/lib/imageCompress";
 
 export function CreateCampaignForm() {
   const router = useRouter();
@@ -33,12 +36,19 @@ export function CreateCampaignForm() {
   const [medicalDocs, setMedicalDocs] = useState<MedicalDocItem[]>([]);
   const [uploadingDocs, setUploadingDocs] = useState(false);
 
+  const [optimizeNote, setOptimizeNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
-  async function uploadSingleFile(file: File, folder: "campaigns" | "proofs"): Promise<MedicalDocItem> {
+  async function uploadSingleFile(
+    rawFile: File,
+    folder: "campaigns" | "proofs"
+  ): Promise<{ item: MedicalDocItem; optimized: boolean }> {
+    const prepared = await prepareUploadFile(rawFile);
+    const optimized = prepared.size !== rawFile.size;
+
     const formData = new FormData();
-    formData.append("file", file);
+    formData.append("file", prepared);
     formData.append("folder", folder);
 
     const res = await fetch("/api/upload", {
@@ -47,22 +57,28 @@ export function CreateCampaignForm() {
     });
     const data = await res.json();
     if (!res.ok) {
-      throw new Error(data.error || `Upload failed for ${file.name}`);
+      throw new Error(data.error || `Upload failed for ${rawFile.name}`);
     }
-    return data as MedicalDocItem;
+    return { item: data as MedicalDocItem, optimized };
   }
 
   async function handleCoverChange(files: FileList | null) {
     const file = files?.[0];
     if (!file) return;
     setError("");
+    setOptimizeNote("");
     setUploadingCover(true);
     try {
-      const uploaded = await uploadSingleFile(file, "campaigns");
-      if (uploaded.mimeType === "application/pdf") {
+      const { item, optimized } = await uploadSingleFile(file, "campaigns");
+      if (item.mimeType === "application/pdf") {
         throw new Error("Cover photo must be a JPEG, PNG, or WebP image.");
       }
-      setCoverImage(uploaded.url);
+      setCoverImage(item.url);
+      if (optimized) {
+        setOptimizeNote(
+          `Optimized cover photo from ${(file.size / 1024 / 1024).toFixed(1)} MB to ${(item.size ? item.size / 1024 : 0).toFixed(0)} KB for fast loading.`
+        );
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to upload cover photo");
     } finally {
@@ -73,14 +89,22 @@ export function CreateCampaignForm() {
   async function handleMedicalDocsChange(files: FileList | null) {
     if (!files || files.length === 0) return;
     setError("");
+    setOptimizeNote("");
     setUploadingDocs(true);
     try {
       const nextDocs: MedicalDocItem[] = [];
+      let compressedCount = 0;
       for (const file of Array.from(files)) {
-        const uploaded = await uploadSingleFile(file, "proofs");
-        nextDocs.push(uploaded);
+        const { item, optimized } = await uploadSingleFile(file, "proofs");
+        nextDocs.push(item);
+        if (optimized) compressedCount += 1;
       }
       setMedicalDocs((prev) => [...prev, ...nextDocs].slice(0, 10));
+      if (compressedCount > 0) {
+        setOptimizeNote(
+          `Auto-optimized ${compressedCount} large phone ${compressedCount === 1 ? "photo" : "photos"} to fit under the 5 MB limit.`
+        );
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to upload medical proof");
     } finally {
@@ -143,7 +167,14 @@ export function CreateCampaignForm() {
         </div>
       )}
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-5">
+      {optimizeNote && (
+        <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-800">
+          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+          <span>{optimizeNote}</span>
+        </div>
+      )}
+
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-5">
         <h2 className="text-lg font-bold text-slate-900">1. Patient &amp; Hospital Details</h2>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -234,6 +265,7 @@ export function CreateCampaignForm() {
             <input
               id="targetAmount"
               type="number"
+              inputMode="numeric"
               required
               min={1000}
               step={1}
@@ -259,32 +291,52 @@ export function CreateCampaignForm() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-5">
-        <h2 className="text-lg font-bold text-slate-900">2. Cover Photo &amp; Medical Proofs</h2>
-        <p className="text-xs text-slate-500">
-          Max 5 MB per file. Cover photo supports JPEG, PNG, or WebP. Medical proofs support JPEG, PNG, WebP, or PDF.
-        </p>
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-5">
+        <div>
+          <h2 className="text-lg font-bold text-slate-900">2. Cover Photo &amp; Medical Proofs</h2>
+          <p className="mt-0.5 text-xs text-slate-500">
+            Large phone camera photos are automatically optimized before upload. PDFs max 5 MB.
+          </p>
+        </div>
 
-        {/* Cover Upload */}
+        {/* Cover Photo Preview Card */}
         <div>
           <label className="mb-2 block text-sm font-medium text-slate-700">
             Patient / Campaign Cover Photo *
           </label>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            {coverImage && (
-              <img
-                src={coverImage}
-                alt="Cover preview"
-                className="h-28 w-44 rounded-xl border border-slate-200 object-cover"
-              />
+            {coverImage ? (
+              <div className="relative aspect-[16/10] w-full max-w-[260px] overflow-hidden rounded-xl border border-emerald-200 bg-slate-100 shadow-sm">
+                <img
+                  src={coverImage}
+                  alt="Cover preview"
+                  className="h-full w-full object-cover"
+                />
+                <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-emerald-600/90 px-2 py-0.5 text-[11px] font-semibold text-white">
+                  <CheckCircle2 className="h-3 w-3" />
+                  Ready
+                </span>
+              </div>
+            ) : (
+              <div className="flex aspect-[16/10] w-full max-w-[260px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50 text-center text-xs text-slate-500">
+                <ImagePlus className="mb-1.5 h-6 w-6 text-slate-400" />
+                <span>Recommended 16:9 / 16:10 landscape photo</span>
+              </div>
             )}
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-700 hover:border-emerald-400 hover:bg-emerald-50/40">
+
+            <label className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:border-emerald-400 hover:bg-emerald-50/40">
               {uploadingCover ? (
                 <Loader2 className="h-4 w-4 animate-spin text-emerald-600" />
               ) : (
                 <ImagePlus className="h-4 w-4 text-emerald-600" />
               )}
-              <span>{coverImage ? "Replace Cover Photo" : "Upload Cover Photo"}</span>
+              <span>
+                {uploadingCover
+                  ? "Optimizing & Uploading..."
+                  : coverImage
+                    ? "Replace Cover Photo"
+                    : "Choose Cover Photo"}
+              </span>
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
@@ -295,18 +347,20 @@ export function CreateCampaignForm() {
           </div>
         </div>
 
-        {/* Multi Medical Proof Upload */}
+        {/* Multi Medical Proof Thumbnail Grid */}
         <div>
           <label className="mb-2 block text-sm font-medium text-slate-700">
             Hospital Estimate / Medical Reports / Doctor Letters *
           </label>
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-emerald-300 bg-emerald-50/50 px-4 py-3 text-sm font-medium text-emerald-800 hover:bg-emerald-50">
+          <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-dashed border-emerald-300 bg-emerald-50/50 px-4 py-2.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">
             {uploadingDocs ? (
               <Loader2 className="h-4 w-4 animate-spin text-emerald-600" />
             ) : (
               <Upload className="h-4 w-4 text-emerald-600" />
             )}
-            <span>Add Medical Proof Files (Multiple allowed)</span>
+            <span>
+              {uploadingDocs ? "Uploading Medical Proofs..." : "Add Medical Proof Photos or PDFs"}
+            </span>
             <input
               type="file"
               multiple
@@ -317,34 +371,49 @@ export function CreateCampaignForm() {
           </label>
 
           {medicalDocs.length > 0 && (
-            <ul className="mt-3 space-y-2">
-              {medicalDocs.map((doc, index) => (
-                <li
-                  key={`${doc.url}-${index}`}
-                  className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs"
-                >
-                  <div className="flex items-center gap-2 truncate">
-                    <FileText className="h-4 w-4 shrink-0 text-emerald-600" />
-                    <span className="truncate font-medium text-slate-800">{doc.name}</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setMedicalDocs((prev) => prev.filter((_, i) => i !== index))
-                    }
-                    className="ml-2 rounded p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
-                    aria-label="Remove document"
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+              {medicalDocs.map((doc, index) => {
+                const isPdf = doc.mimeType === "application/pdf";
+                return (
+                  <div
+                    key={`${doc.url}-${index}`}
+                    className="group relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
                   >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
-                </li>
-              ))}
-            </ul>
+                    {isPdf ? (
+                      <div className="flex aspect-[4/3] flex-col items-center justify-center p-2 text-center">
+                        <FileText className="h-7 w-7 text-emerald-600" />
+                        <span className="mt-1 line-clamp-2 text-[11px] font-medium text-slate-700">
+                          {doc.name}
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="aspect-[4/3] bg-slate-100">
+                        <img
+                          src={doc.url}
+                          alt={doc.name}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setMedicalDocs((prev) => prev.filter((_, i) => i !== index))
+                      }
+                      aria-label="Remove document"
+                      className="absolute right-1.5 top-1.5 rounded-full bg-white/95 p-1.5 text-slate-600 shadow hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
           )}
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
         <h2 className="text-lg font-bold text-slate-900">3. Patient Story &amp; Treatment Plan</h2>
         <textarea
           required
@@ -361,7 +430,7 @@ export function CreateCampaignForm() {
         <button
           type="submit"
           disabled={submitting || uploadingCover || uploadingDocs}
-          className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 disabled:opacity-60 cursor-pointer"
+          className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 disabled:opacity-60 cursor-pointer"
         >
           {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
           Submit for Admin Verification

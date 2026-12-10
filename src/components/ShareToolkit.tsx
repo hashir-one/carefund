@@ -144,7 +144,7 @@ export function ShareToolkit({
       ctx.strokeStyle = "#e2e8f0";
       ctx.stroke();
 
-      // Patient Cover Image (16:10 area inside card)
+      // Patient Cover Image
       const imgX = 96;
       const imgY = 290;
       const imgW = 888;
@@ -171,6 +171,13 @@ export function ShareToolkit({
         const dx = imgX + (imgW - dw) / 2;
         const dy = imgY + (imgH - dh) / 2;
         ctx.drawImage(img, dx, dy, dw, dh);
+
+        // Subtle vignette scrim at bottom of photo for clean visual grounding
+        const scrim = ctx.createLinearGradient(0, imgY + imgH - 140, 0, imgY + imgH);
+        scrim.addColorStop(0, "rgba(15, 23, 42, 0)");
+        scrim.addColorStop(1, "rgba(15, 23, 42, 0.45)");
+        ctx.fillStyle = scrim;
+        ctx.fillRect(imgX, imgY + imgH - 140, imgW, 140);
       } catch {
         // Fallback gradient already drawn
       }
@@ -278,7 +285,10 @@ export function ShareToolkit({
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div
+      id="share-toolkit"
+      className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+    >
       <div className="mb-3 flex items-center gap-2">
         <Share2 className="h-4 w-4 text-emerald-600" />
         <h3 className="text-sm font-bold text-slate-900">Share This Fundraiser</h3>
@@ -292,7 +302,7 @@ export function ShareToolkit({
           href={`https://wa.me/?text=${whatsappText}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#16a34a] py-2.5 text-sm font-semibold text-white hover:bg-[#15803d]"
+          className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#16a34a] py-2.5 text-sm font-semibold text-white hover:bg-[#15803d]"
         >
           <MessageCircle className="h-4 w-4" />
           Share on WhatsApp
@@ -301,7 +311,7 @@ export function ShareToolkit({
         <button
           type="button"
           onClick={handleCopy}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+          className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
         >
           {copied ? (
             <>
@@ -320,7 +330,7 @@ export function ShareToolkit({
           type="button"
           onClick={handleDownloadPoster}
           disabled={generating}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 py-2.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-100 disabled:opacity-60 cursor-pointer"
+          className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 py-2.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-100 disabled:opacity-60 cursor-pointer"
         >
           {generating ? (
             <Loader2 className="h-4 w-4 animate-spin" />

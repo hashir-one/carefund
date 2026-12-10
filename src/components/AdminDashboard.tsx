@@ -12,6 +12,7 @@ import {
   HeartHandshake,
   Loader2,
   PauseCircle,
+  Search,
   ShieldCheck,
   X,
   XCircle,
@@ -66,15 +67,25 @@ const STATUS_FILTERS: Array<{ label: string; value: string }> = [
 export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
   const router = useRouter();
   const [statusFilter, setStatusFilter] = useState("ALL");
+  const [searchQuery, setSearchQuery] = useState("");
   const [inspecting, setInspecting] = useState<AdminCampaignItem | null>(null);
   const [rejectingId, setRejectingId] = useState<string | null>(null);
   const [rejectionReason, setRejectionReason] = useState("");
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState("");
 
-  const filtered = campaigns.filter((c) =>
-    statusFilter === "ALL" ? true : c.status === statusFilter
-  );
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = campaigns.filter((c) => {
+    if (statusFilter !== "ALL" && c.status !== statusFilter) return false;
+    if (!q) return true;
+    return (
+      c.title.toLowerCase().includes(q) ||
+      c.patientName.toLowerCase().includes(q) ||
+      c.hospitalName.toLowerCase().includes(q) ||
+      c.city.toLowerCase().includes(q) ||
+      c.organizerName.toLowerCase().includes(q)
+    );
+  });
 
   async function moderate(
     campaignId: string,
@@ -176,29 +187,142 @@ export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
         </div>
       )}
 
-      {/* Status Filter Bar */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
-        {STATUS_FILTERS.map((f) => {
-          const active = statusFilter === f.value;
-          return (
-            <button
-              key={f.value}
-              type="button"
-              onClick={() => setStatusFilter(f.value)}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                active
-                  ? "bg-slate-900 text-white"
-                  : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
-              }`}
-            >
-              {f.label}
-            </button>
-          );
-        })}
+      {/* Search + Status Filter Bar */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          {STATUS_FILTERS.map((f) => {
+            const active = statusFilter === f.value;
+            return (
+              <button
+                key={f.value}
+                type="button"
+                onClick={() => setStatusFilter(f.value)}
+                className={`min-h-[36px] shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  active
+                    ? "bg-slate-900 text-white"
+                    : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                }`}
+              >
+                {f.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="relative w-full sm:w-72">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search title, hospital, organizer..."
+            className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+          />
+        </div>
       </div>
 
-      {/* Campaigns Moderation Table */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      {/* Mobile Stacked Moderation Cards */}
+      <div className="space-y-3 md:hidden">
+        {filtered.length === 0 ? (
+          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
+            No campaigns matched this filter.
+          </div>
+        ) : (
+          filtered.map((c) => {
+            const isBusy = busyId === c.id;
+            return (
+              <div
+                key={c.id}
+                className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-3"
+              >
+                <div className="flex items-start gap-3">
+                  <img
+                    src={c.coverImage}
+                    alt={c.title}
+                    className="h-16 w-20 shrink-0 rounded-xl border border-slate-200 object-cover"
+                  />
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <CampaignStatusBadge status={c.status} />
+                      {c.isVerified && (
+                        <span className="text-[11px] font-semibold text-emerald-700">
+                          Verified
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-sm font-bold text-slate-900 line-clamp-2">{c.title}</p>
+                    <p className="text-xs text-slate-500">
+                      {c.hospitalName}, {c.city}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 text-xs">
+                  <div>
+                    <p className="font-medium text-slate-700">{c.organizerName}</p>
+                    <p className="text-[11px] text-slate-500">{c.donorCount} donors</p>
+                  </div>
+                  <div className="text-right tabular-nums">
+                    <p className="font-bold text-slate-900">{formatINR(c.raisedAmount)}</p>
+                    <p className="text-[11px] text-slate-500">of {formatINR(c.targetAmount)}</p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setInspecting(c)}
+                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 font-semibold text-slate-700 cursor-pointer"
+                  >
+                    <FileSearch className="h-3.5 w-3.5 text-emerald-600" />
+                    Inspect Proofs
+                  </button>
+
+                  {c.status !== "ACTIVE" ? (
+                    <button
+                      type="button"
+                      disabled={isBusy}
+                      onClick={() => moderate(c.id, "APPROVE")}
+                      className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 font-semibold text-white disabled:opacity-50 cursor-pointer"
+                    >
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                      Approve
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={isBusy}
+                      onClick={() => moderate(c.id, "PAUSE")}
+                      className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3 font-semibold text-amber-800 disabled:opacity-50 cursor-pointer"
+                    >
+                      <PauseCircle className="h-3.5 w-3.5" />
+                      Pause
+                    </button>
+                  )}
+
+                  {c.status !== "REJECTED" && (
+                    <button
+                      type="button"
+                      disabled={isBusy}
+                      onClick={() => {
+                        setRejectingId(c.id);
+                        setRejectionReason(c.rejectionReason || "");
+                      }}
+                      className="col-span-2 inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 font-semibold text-rose-700 disabled:opacity-50 cursor-pointer"
+                    >
+                      <XCircle className="h-3.5 w-3.5" />
+                      Reject Campaign
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* Desktop Campaigns Moderation Table */}
+      <div className="hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:block">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
             <thead className="bg-slate-50 text-slate-500 uppercase tracking-wider">

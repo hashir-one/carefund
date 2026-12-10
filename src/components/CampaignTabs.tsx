@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
   FileText,
   Heart,
   ImageIcon,
@@ -10,7 +13,6 @@ import {
   Stethoscope,
   X,
   ZoomIn,
-  ExternalLink,
 } from "lucide-react";
 import { formatDateTime, formatINR, type MedicalDocItem } from "@/lib/format";
 
@@ -44,6 +46,12 @@ interface CampaignTabsProps {
 
 type TabKey = "story" | "proof" | "updates" | "donors";
 
+interface LightboxItem {
+  url: string;
+  title: string;
+  isPdf?: boolean;
+}
+
 export function CampaignTabs({
   story,
   patientName,
@@ -55,21 +63,49 @@ export function CampaignTabs({
   donations,
 }: CampaignTabsProps) {
   const [activeTab, setActiveTab] = useState<TabKey>("story");
-  const [lightboxItem, setLightboxItem] = useState<{
-    url: string;
-    title: string;
-    isPdf?: boolean;
-  } | null>(null);
+  const [lightboxList, setLightboxList] = useState<LightboxItem[]>([]);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const currentLightbox =
+    lightboxIndex !== null && lightboxList[lightboxIndex]
+      ? lightboxList[lightboxIndex]
+      : null;
+
+  const openLightbox = useCallback((items: LightboxItem[], index: number) => {
+    setLightboxList(items);
+    setLightboxIndex(index);
+  }, []);
+
+  const closeLightbox = useCallback(() => {
+    setLightboxIndex(null);
+    setLightboxList([]);
+  }, []);
+
+  const stepLightbox = useCallback(
+    (delta: number) => {
+      if (lightboxIndex === null || lightboxList.length <= 1) return;
+      setLightboxIndex((lightboxIndex + delta + lightboxList.length) % lightboxList.length);
+    },
+    [lightboxIndex, lightboxList.length]
+  );
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") setLightboxItem(null);
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
     }
-    if (lightboxItem) {
+    if (currentLightbox) {
       window.addEventListener("keydown", onKeyDown);
       return () => window.removeEventListener("keydown", onKeyDown);
     }
-  }, [lightboxItem]);
+  }, [currentLightbox, closeLightbox, stepLightbox]);
+
+  const proofLightboxItems: LightboxItem[] = medicalDocs.map((doc) => ({
+    url: doc.url,
+    title: doc.name,
+    isPdf: doc.mimeType === "application/pdf" || doc.url.toLowerCase().endsWith(".pdf"),
+  }));
 
   const tabs: { key: TabKey; label: string; count?: number }[] = [
     { key: "story", label: "Story" },
@@ -80,7 +116,7 @@ export function CampaignTabs({
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex items-center gap-1 overflow-x-auto border-b border-slate-200 px-3 pt-3 sm:px-5">
+      <div className="flex items-center gap-1 overflow-x-auto border-b border-slate-200 px-3 pt-2.5 sm:px-5">
         {tabs.map((tab) => {
           const active = activeTab === tab.key;
           return (
@@ -88,7 +124,7 @@ export function CampaignTabs({
               key={tab.key}
               type="button"
               onClick={() => setActiveTab(tab.key)}
-              className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-3.5 py-3 text-sm font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 border-b-2 px-3.5 py-2.5 text-sm font-semibold transition-colors cursor-pointer ${
                 active
                   ? "border-emerald-600 text-emerald-700"
                   : "border-transparent text-slate-500 hover:text-slate-800"
@@ -109,7 +145,7 @@ export function CampaignTabs({
         })}
       </div>
 
-      <div className="p-5 sm:p-6">
+      <div className="p-4 sm:p-6">
         {activeTab === "story" && (
           <div className="space-y-6">
             <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-3">
@@ -164,10 +200,8 @@ export function CampaignTabs({
                           <p className="mt-0.5 text-xs text-slate-500">PDF Medical Document</p>
                           <button
                             type="button"
-                            onClick={() =>
-                              setLightboxItem({ url: doc.url, title: doc.name, isPdf: true })
-                            }
-                            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700 cursor-pointer"
+                            onClick={() => openLightbox(proofLightboxItems, idx)}
+                            className="mt-4 inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700 cursor-pointer"
                           >
                             <ZoomIn className="h-3.5 w-3.5" />
                             Inspect PDF
@@ -176,9 +210,7 @@ export function CampaignTabs({
                       ) : (
                         <button
                           type="button"
-                          onClick={() =>
-                            setLightboxItem({ url: doc.url, title: doc.name, isPdf: false })
-                          }
+                          onClick={() => openLightbox(proofLightboxItems, idx)}
                           className="group relative block w-full text-left cursor-pointer"
                         >
                           <div className="aspect-[4/3] w-full overflow-hidden bg-slate-100">
@@ -236,13 +268,18 @@ export function CampaignTabs({
                           <button
                             type="button"
                             onClick={() =>
-                              setLightboxItem({
-                                url: upd.receiptImage!,
-                                title: `${upd.title} — Bill / Receipt`,
-                                isPdf: true,
-                              })
+                              openLightbox(
+                                [
+                                  {
+                                    url: upd.receiptImage!,
+                                    title: `${upd.title} — Bill / Receipt`,
+                                    isPdf: true,
+                                  },
+                                ],
+                                0
+                              )
                             }
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 cursor-pointer"
+                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 cursor-pointer"
                           >
                             <Receipt className="h-3.5 w-3.5" />
                             View Attached Receipt (PDF)
@@ -251,11 +288,16 @@ export function CampaignTabs({
                           <button
                             type="button"
                             onClick={() =>
-                              setLightboxItem({
-                                url: upd.receiptImage!,
-                                title: `${upd.title} — Bill / Receipt`,
-                                isPdf: false,
-                              })
+                              openLightbox(
+                                [
+                                  {
+                                    url: upd.receiptImage!,
+                                    title: `${upd.title} — Bill / Receipt`,
+                                    isPdf: false,
+                                  },
+                                ],
+                                0
+                              )
                             }
                             className="group relative inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-2 hover:border-emerald-300 cursor-pointer"
                           >
@@ -320,31 +362,60 @@ export function CampaignTabs({
         )}
       </div>
 
-      {/* Click-to-zoom Lightbox Modal */}
-      {lightboxItem && (
+      {/* Click-to-zoom Lightbox Modal with Prev/Next Gallery Controls */}
+      {currentLightbox && lightboxIndex !== null && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
-          onClick={() => setLightboxItem(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-3 sm:p-4 backdrop-blur-sm"
+          onClick={closeLightbox}
         >
           <div
-            className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
-              <p className="truncate text-sm font-semibold text-slate-900">{lightboxItem.title}</p>
-              <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-3">
+              <div className="flex items-center gap-2 min-w-0">
+                {lightboxList.length > 1 && (
+                  <span className="shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700 tabular-nums">
+                    {lightboxIndex + 1} / {lightboxList.length}
+                  </span>
+                )}
+                <p className="truncate text-sm font-semibold text-slate-900">
+                  {currentLightbox.title}
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+                {lightboxList.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => stepLightbox(-1)}
+                      aria-label="Previous proof"
+                      className="rounded-lg border border-slate-200 p-1.5 text-slate-700 hover:bg-slate-50 cursor-pointer"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => stepLightbox(1)}
+                      aria-label="Next proof"
+                      className="rounded-lg border border-slate-200 p-1.5 text-slate-700 hover:bg-slate-50 cursor-pointer"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </>
+                )}
                 <a
-                  href={lightboxItem.url}
+                  href={currentLightbox.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
                 >
-                  Open Original
+                  <span className="hidden sm:inline">Open Original</span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
                 <button
                   type="button"
-                  onClick={() => setLightboxItem(null)}
+                  onClick={closeLightbox}
                   aria-label="Close preview"
                   className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
                 >
@@ -353,16 +424,16 @@ export function CampaignTabs({
               </div>
             </div>
             <div className="flex-1 overflow-auto bg-slate-100 p-3 flex items-center justify-center">
-              {lightboxItem.isPdf ? (
+              {currentLightbox.isPdf ? (
                 <iframe
-                  src={lightboxItem.url}
-                  title={lightboxItem.title}
+                  src={currentLightbox.url}
+                  title={currentLightbox.title}
                   className="h-[75vh] w-full rounded-lg border border-slate-200 bg-white"
                 />
               ) : (
                 <img
-                  src={lightboxItem.url}
-                  alt={lightboxItem.title}
+                  src={currentLightbox.url}
+                  alt={currentLightbox.title}
                   className="max-h-[78vh] w-auto rounded-lg object-contain shadow"
                 />
               )}

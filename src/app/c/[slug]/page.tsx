@@ -23,6 +23,7 @@ import { CampaignStatusBadge } from "@/components/StatusBadge";
 import { CampaignTabs } from "@/components/CampaignTabs";
 import { DonationCard } from "@/components/DonationCard";
 import { ShareToolkit } from "@/components/ShareToolkit";
+import { MobileStickyDonateBar } from "@/components/MobileStickyDonateBar";
 
 export const dynamic = "force-dynamic";
 
@@ -82,7 +83,7 @@ export async function generateMetadata({
         {
           url: imageUrl,
           width: 1200,
-          height: 630,
+          height: 675,
           alt: campaign.title,
         },
       ],
@@ -148,8 +149,8 @@ export default async function CampaignDetailPage({
   const shareUrl = toAbsoluteUrl(`/c/${campaign.slug}`);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <div className="mx-auto max-w-7xl px-4 py-6 pb-24 sm:px-6 sm:py-8 lg:px-8 lg:pb-10">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
@@ -158,7 +159,7 @@ export default async function CampaignDetailPage({
           Back to Active Fundraisers
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {campaign.isVerified && (
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white">
               <ShieldCheck className="h-3.5 w-3.5" />
@@ -185,7 +186,7 @@ export default async function CampaignDetailPage({
           </div>
         )}
 
-      <div className="grid gap-8 lg:grid-cols-12">
+      <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
         {/* Left Main Content */}
         <div className="space-y-6 lg:col-span-8">
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -195,15 +196,16 @@ export default async function CampaignDetailPage({
                 alt={campaign.title}
                 className="h-full w-full object-cover"
               />
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-slate-950/50 to-transparent" />
               {isUrgent && (
-                <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-3.5 py-1.5 text-xs font-bold text-white shadow">
+                <div className="absolute left-3.5 top-3.5 sm:left-4 sm:top-4 inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-3.5 py-1.5 text-xs font-bold text-white shadow">
                   <Clock className="h-3.5 w-3.5" />
                   {daysLeft === 0 ? "URGENT: Final Day" : `URGENT: ${daysLeft} Days Left`}
                 </div>
               )}
             </div>
 
-            <div className="p-5 sm:p-6">
+            <div className="p-4 sm:p-6">
               <div className="mb-2 flex flex-wrap items-center gap-2">
                 <span className="rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
                   {campaign.category}
@@ -213,19 +215,19 @@ export default async function CampaignDetailPage({
                 </span>
               </div>
 
-              <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
                 {campaign.title}
               </h1>
 
               <p className="mt-2.5 flex items-center gap-1.5 text-sm text-slate-600">
-                <Building2 className="h-4 w-4 text-emerald-600" />
+                <Building2 className="h-4 w-4 shrink-0 text-emerald-600" />
                 <span>
                   {campaign.hospitalName}, {campaign.city}
                 </span>
               </p>
 
               {/* Progress summary bar */}
-              <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
                     <span className="text-2xl font-extrabold text-slate-900 tabular-nums">
@@ -294,6 +296,7 @@ export default async function CampaignDetailPage({
           <div className="lg:sticky lg:top-24 space-y-6">
             <DonationCard
               campaignId={campaign.id}
+              campaignSlug={campaign.slug}
               campaignTitle={campaign.title}
               campaignStatus={campaign.status}
               isTestMode={isRazorpayTestMode()}
@@ -315,6 +318,13 @@ export default async function CampaignDetailPage({
           </div>
         </div>
       </div>
+
+      {/* Mobile Fixed Sticky Bottom Action Bar */}
+      <MobileStickyDonateBar
+        raisedAmount={campaign.raisedAmount}
+        progressPercent={progress}
+        isActive={campaign.status === CampaignStatus.ACTIVE}
+      />
     </div>
   );
 }

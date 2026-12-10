@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import type { CampaignStatus, DonationStatus } from "@prisma/client";
 import { formatDateTime, formatINR } from "@/lib/format";
+import { prepareUploadFile } from "@/lib/imageCompress";
 import { DonationStatusBadge } from "@/components/StatusBadge";
 
 interface DonationRow {
@@ -99,8 +100,9 @@ export function OrganizerCampaignManager({
     setUpdateErr("");
     setUploadingReceipt(true);
     try {
+      const prepared = await prepareUploadFile(file);
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", prepared);
       formData.append("folder", "receipts");
       const res = await fetch("/api/upload", { method: "POST", body: formData });
       const data = await res.json();
@@ -358,22 +360,14 @@ export function OrganizerCampaignManager({
             No donation attempts recorded for this campaign yet.
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
-              <thead className="bg-slate-50 text-slate-500 uppercase tracking-wider">
-                <tr>
-                  <th className="px-4 py-3 font-semibold">Donor</th>
-                  <th className="px-4 py-3 font-semibold">Amount</th>
-                  <th className="px-4 py-3 font-semibold">Payment / Order ID</th>
-                  <th className="px-4 py-3 font-semibold">Timestamp</th>
-                  <th className="px-4 py-3 font-semibold">Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 bg-white">
-                {donations.map((d) => (
-                  <tr key={d.id} className="hover:bg-slate-50/70">
-                    <td className="px-4 py-3">
-                      <p className="font-semibold text-slate-900">
+          <>
+            {/* Mobile Stacked Donation Cards */}
+            <div className="divide-y divide-slate-100 md:hidden">
+              {donations.map((d) => (
+                <div key={d.id} className="space-y-2 p-4 text-xs">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-bold text-slate-900">
                         {d.donorName}
                         {d.isAnonymous && (
                           <span className="ml-1.5 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
@@ -381,33 +375,77 @@ export function OrganizerCampaignManager({
                           </span>
                         )}
                       </p>
-                      {d.donorEmail && (
-                        <p className="text-[11px] text-slate-500">{d.donorEmail}</p>
-                      )}
-                      {d.message && (
-                        <p className="mt-0.5 max-w-xs truncate text-[11px] text-slate-500">
-                          &ldquo;{d.message}&rdquo;
-                        </p>
-                      )}
-                    </td>
-                    <td className="px-4 py-3 font-bold text-slate-900 tabular-nums">
-                      {formatINR(d.amount)}
-                    </td>
-                    <td className="px-4 py-3 font-mono text-[11px] text-slate-600">
-                      <div>{d.razorpayPaymentId || "—"}</div>
-                      <div className="text-slate-400">{d.razorpayOrderId}</div>
-                    </td>
-                    <td className="px-4 py-3 text-slate-600 whitespace-nowrap">
-                      {formatDateTime(d.createdAt)}
-                    </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
+                      <p className="text-[11px] text-slate-500">{formatDateTime(d.createdAt)}</p>
+                    </div>
+                    <div className="text-right shrink-0 space-y-1">
+                      <p className="text-sm font-bold text-slate-900 tabular-nums">
+                        {formatINR(d.amount)}
+                      </p>
                       <DonationStatusBadge status={d.status} />
-                    </td>
+                    </div>
+                  </div>
+                  <div className="rounded-lg bg-slate-50 px-2.5 py-1.5 font-mono text-[11px] text-slate-600 break-all">
+                    {d.razorpayPaymentId || d.razorpayOrderId}
+                  </div>
+                  {d.message && (
+                    <p className="text-[11px] text-slate-600">&ldquo;{d.message}&rdquo;</p>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Ledger Table */}
+            <div className="hidden overflow-x-auto md:block">
+              <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
+                <thead className="bg-slate-50 text-slate-500 uppercase tracking-wider">
+                  <tr>
+                    <th className="px-4 py-3 font-semibold">Donor</th>
+                    <th className="px-4 py-3 font-semibold">Amount</th>
+                    <th className="px-4 py-3 font-semibold">Payment / Order ID</th>
+                    <th className="px-4 py-3 font-semibold">Timestamp</th>
+                    <th className="px-4 py-3 font-semibold">Status</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-slate-100 bg-white">
+                  {donations.map((d) => (
+                    <tr key={d.id} className="hover:bg-slate-50/70">
+                      <td className="px-4 py-3">
+                        <p className="font-semibold text-slate-900">
+                          {d.donorName}
+                          {d.isAnonymous && (
+                            <span className="ml-1.5 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
+                              Anonymous
+                            </span>
+                          )}
+                        </p>
+                        {d.donorEmail && (
+                          <p className="text-[11px] text-slate-500">{d.donorEmail}</p>
+                        )}
+                        {d.message && (
+                          <p className="mt-0.5 max-w-xs truncate text-[11px] text-slate-500">
+                            &ldquo;{d.message}&rdquo;
+                          </p>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 font-bold text-slate-900 tabular-nums">
+                        {formatINR(d.amount)}
+                      </td>
+                      <td className="px-4 py-3 font-mono text-[11px] text-slate-600">
+                        <div>{d.razorpayPaymentId || "—"}</div>
+                        <div className="text-slate-400">{d.razorpayOrderId}</div>
+                      </td>
+                      <td className="px-4 py-3 text-slate-600 whitespace-nowrap">
+                        {formatDateTime(d.createdAt)}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">
+                        <DonationStatusBadge status={d.status} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
     </div>
