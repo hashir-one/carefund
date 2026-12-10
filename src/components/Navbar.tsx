@@ -43,14 +43,16 @@ export function Navbar({ session }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex min-w-0 items-center gap-2.5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
             <HeartPulse className="h-5 w-5" />
           </span>
-          <div className="leading-tight">
-            <span className="text-lg font-bold tracking-tight text-slate-900">CareFund</span>
-            <span className="block text-[11px] font-medium text-emerald-700">
+          <div className="min-w-0 leading-tight">
+            <span className="block truncate text-lg font-bold tracking-tight text-slate-900">
+              CareFund
+            </span>
+            <span className="block truncate text-[11px] font-medium text-emerald-700">
               Verified Medical Aid
             </span>
           </div>

@@ -79,7 +79,7 @@ export default async function HomePage({
       <section className="border-b border-slate-200 bg-gradient-to-br from-white via-emerald-50/40 to-slate-100">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-6 space-y-4 sm:space-y-5">
+            <div className="min-w-0 lg:col-span-6 space-y-4 sm:space-y-5">
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
                 <ShieldCheck className="h-4 w-4 text-emerald-600" />
                 Verified against hospital estimates &amp; medical proofs
@@ -142,7 +142,7 @@ export default async function HomePage({
             </div>
 
             {/* Hero Editorial Visual */}
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md">
                 <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
                   <img

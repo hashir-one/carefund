@@ -133,55 +133,55 @@ export default async function DashboardPage() {
                 className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
               >
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                  <div className="flex items-start gap-4">
+                  <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
                     <img
                       src={c.coverImage}
                       alt={c.title}
-                      className="h-20 w-28 shrink-0 rounded-xl border border-slate-200 object-cover"
+                      className="h-36 w-full shrink-0 rounded-xl border border-slate-200 object-cover sm:h-20 sm:w-28"
                     />
-                    <div className="space-y-1.5">
+                    <div className="min-w-0 flex-1 space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
                         <CampaignStatusBadge status={c.status} />
-                        <span className="text-xs text-slate-500">
+                        <span className="break-words text-xs text-slate-500">
                           {c.category} • {c.hospitalName}, {c.city}
                         </span>
                       </div>
-                      <h2 className="text-base font-bold text-slate-900 sm:text-lg">
+                      <h2 className="break-words text-base font-bold text-slate-900 sm:text-lg">
                         {c.title}
                       </h2>
-                      <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600 tabular-nums">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 tabular-nums">
                         <span>
                           <strong className="text-slate-900">{formatINR(c.raisedAmount)}</strong>{" "}
                           of {formatINR(c.targetAmount)} ({pct}%)
                         </span>
-                        <span>•</span>
+                        <span className="hidden sm:inline">•</span>
                         <span>{c._count.donations} captured donations</span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
                     <CopyLinkButton path={`/c/${c.slug}`} />
                     <Link
                       href={`/c/${c.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                      className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
                     >
                       Public Page
                       <ExternalLink className="h-3.5 w-3.5" />
                     </Link>
                     <Link
                       href={`/dashboard/campaigns/${c.id}?edit=1`}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
+                      className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                       Edit
                     </Link>
                     <Link
                       href={`/dashboard/campaigns/${c.id}`}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+                      className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
                     >
                       <Settings2 className="h-3.5 w-3.5" />
-                      Manage &amp; Donations
+                      Manage
                     </Link>
                   </div>
                 </div>

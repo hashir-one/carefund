@@ -217,7 +217,7 @@ export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search title, hospital, organizer..."
-            className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+            className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-xs"
           />
         </div>
       </div>
@@ -251,8 +251,8 @@ export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
                         </span>
                       )}
                     </div>
-                    <p className="text-sm font-bold text-slate-900 line-clamp-2">{c.title}</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="break-words text-sm font-bold text-slate-900 line-clamp-2">{c.title}</p>
+                    <p className="break-words text-xs text-slate-500">
                       {c.hospitalName}, {c.city}
                     </p>
                   </div>
@@ -484,7 +484,7 @@ export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
               value={rejectionReason}
               onChange={(e) => setRejectionReason(e.target.value)}
               placeholder="Enter rejection reason (min 5 characters)..."
-              className="mt-4 w-full rounded-xl border border-slate-200 p-3 text-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20"
+              className="mt-4 w-full rounded-xl border border-slate-200 p-3 text-base focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20 sm:text-sm"
             />
             <div className="mt-4 flex justify-end gap-2">
               <button
@@ -517,30 +517,30 @@ export function AdminDashboard({ campaigns, stats }: AdminDashboardProps) {
             className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-              <div>
-                <h3 className="text-base font-bold text-slate-900">{inspecting.title}</h3>
-                <p className="text-xs text-slate-500">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-3.5 sm:px-5 sm:py-4">
+              <div className="min-w-0 flex-1">
+                <h3 className="break-words text-base font-bold text-slate-900">{inspecting.title}</h3>
+                <p className="break-words text-xs text-slate-500">
                   {inspecting.patientName} • {inspecting.hospitalName}, {inspecting.city}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setInspecting(null)}
-                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 cursor-pointer"
+                className="shrink-0 rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-5 space-y-5">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
               <div className="grid gap-4 sm:grid-cols-2">
                 <img
                   src={inspecting.coverImage}
                   alt={inspecting.title}
-                  className="h-48 w-full rounded-xl border border-slate-200 object-cover"
+                  className="h-48 w-full min-w-0 rounded-xl border border-slate-200 object-cover"
                 />
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs space-y-2">
+                <div className="min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs space-y-2 break-words">
                   <p>
                     <strong>Organizer:</strong> {inspecting.organizerName} (
                     {inspecting.organizerEmail})

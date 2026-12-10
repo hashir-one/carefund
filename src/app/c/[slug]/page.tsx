@@ -188,7 +188,7 @@ export default async function CampaignDetailPage({
 
       <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
         {/* Left Main Content */}
-        <div className="space-y-6 lg:col-span-8">
+        <div className="min-w-0 space-y-6 lg:col-span-8">
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <div className="relative aspect-[16/9] bg-slate-100">
               <img
@@ -215,13 +215,13 @@ export default async function CampaignDetailPage({
                 </span>
               </div>
 
-              <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              <h1 className="break-words text-xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
                 {campaign.title}
               </h1>
 
-              <p className="mt-2.5 flex items-center gap-1.5 text-sm text-slate-600">
-                <Building2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                <span>
+              <p className="mt-2.5 flex items-start gap-1.5 text-sm text-slate-600">
+                <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                <span className="min-w-0 break-words">
                   {campaign.hospitalName}, {campaign.city}
                 </span>
               </p>
@@ -292,7 +292,7 @@ export default async function CampaignDetailPage({
         </div>
 
         {/* Right Sticky Donation & Share Sidebar */}
-        <div className="space-y-6 lg:col-span-4">
+        <div className="min-w-0 space-y-6 lg:col-span-4">
           <div className="lg:sticky lg:top-24 space-y-6">
             <DonationCard
               campaignId={campaign.id}

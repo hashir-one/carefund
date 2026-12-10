@@ -46,8 +46,8 @@ export function CampaignFilters({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by patient condition, title, hospital, or city..."
-            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+            placeholder="Search by patient, hospital, or city..."
+            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-9 text-base text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
           />
           {query && (
             <button
@@ -71,7 +71,7 @@ export function CampaignFilters({
         </button>
       </form>
 
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+      <div className="flex w-full max-w-full items-center gap-2 overflow-x-auto pb-1">
         {["All", ...CAMPAIGN_CATEGORIES].map((cat) => {
           const active = (initialCategory || "All") === cat;
           return (

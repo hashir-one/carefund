@@ -287,7 +287,7 @@ export function ShareToolkit({
   return (
     <div
       id="share-toolkit"
-      className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+      className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
     >
       <div className="mb-3 flex items-center gap-2">
         <Share2 className="h-4 w-4 text-emerald-600" />

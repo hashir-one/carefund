@@ -191,7 +191,7 @@ export function CreateCampaignForm() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g., Urgent Pediatric Heart Surgery for 6-Year-Old Aarav"
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
             />
           </div>
 
@@ -206,7 +206,7 @@ export function CreateCampaignForm() {
               value={patientName}
               onChange={(e) => setPatientName(e.target.value)}
               placeholder="Patient name"
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
             />
           </div>
 
@@ -218,7 +218,7 @@ export function CreateCampaignForm() {
               id="category"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
             >
               {CAMPAIGN_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -239,7 +239,7 @@ export function CreateCampaignForm() {
               value={hospitalName}
               onChange={(e) => setHospitalName(e.target.value)}
               placeholder="e.g., Apollo Hospitals"
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
             />
           </div>
 
@@ -254,7 +254,7 @@ export function CreateCampaignForm() {
               value={city}
               onChange={(e) => setCity(e.target.value)}
               placeholder="e.g., Bengaluru"
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
             />
           </div>
 
@@ -271,7 +271,7 @@ export function CreateCampaignForm() {
               step={1}
               value={targetAmount}
               onChange={(e) => setTargetAmount(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm tabular-nums focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base tabular-nums focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
             />
           </div>
 
@@ -285,7 +285,7 @@ export function CreateCampaignForm() {
               required
               value={deadline}
               onChange={(e) => setDeadline(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
             />
           </div>
         </div>
@@ -422,7 +422,7 @@ export function CreateCampaignForm() {
           value={story}
           onChange={(e) => setStory(e.target.value)}
           placeholder="Explain the diagnosis, urgency of treatment, doctor recommendations, and how funds will be used..."
-          className="w-full rounded-xl border border-slate-200 px-3.5 py-3 text-sm leading-relaxed focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+          className="w-full rounded-xl border border-slate-200 px-3.5 py-3 text-base leading-relaxed focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
         />
       </div>
 

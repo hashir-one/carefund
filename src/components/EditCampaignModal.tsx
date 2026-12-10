@@ -201,12 +201,12 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
             className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-              <div>
+            <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-3.5 sm:px-5 sm:py-4">
+              <div className="min-w-0 flex-1">
                 <h2 className="text-base font-bold text-slate-900 sm:text-lg">
                   Edit Campaign Details
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="break-all text-xs text-slate-500">
                   Public link <span className="font-mono text-slate-700">/c/{campaign.slug}</span>{" "}
                   remains unchanged so existing shared links stay active.
                 </p>
@@ -215,7 +215,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close edit modal"
-                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 cursor-pointer"
+                className="shrink-0 rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -223,7 +223,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
 
             <form
               onSubmit={(e) => void saveChanges(false, e)}
-              className="flex-1 overflow-y-auto p-5 space-y-5"
+              className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5"
             >
               {error && (
                 <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">
@@ -251,7 +251,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                     maxLength={160}
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
                   />
                 </div>
 
@@ -264,7 +264,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                     required
                     value={patientName}
                     onChange={(e) => setPatientName(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
                   />
                 </div>
 
@@ -275,7 +275,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
                   >
                     {CAMPAIGN_CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>
@@ -294,7 +294,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                     required
                     value={hospitalName}
                     onChange={(e) => setHospitalName(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
                   />
                 </div>
 
@@ -307,7 +307,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                     required
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
                   />
                 </div>
 
@@ -323,7 +323,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                     step={1}
                     value={targetAmount}
                     onChange={(e) => setTargetAmount(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm tabular-nums focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base tabular-nums focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
                   />
                 </div>
 
@@ -336,7 +336,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                     required
                     value={deadline}
                     onChange={(e) => setDeadline(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
                   />
                 </div>
               </div>
@@ -441,7 +441,7 @@ export function EditCampaignModal({ campaign }: { campaign: EditableCampaignData
                   minLength={30}
                   value={story}
                   onChange={(e) => setStory(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm leading-relaxed focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base leading-relaxed focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
                 />
               </div>
 

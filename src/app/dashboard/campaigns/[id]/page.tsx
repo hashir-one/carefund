@@ -84,16 +84,16 @@ export default async function OrganizerCampaignDetailPage({
         </div>
       </div>
 
-      <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
+          <div className="min-w-0 flex-1">
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <CampaignStatusBadge status={campaign.status} />
-              <span className="text-xs text-slate-500">
+              <span className="break-words text-xs text-slate-500">
                 {campaign.patientName} • {campaign.hospitalName}, {campaign.city}
               </span>
             </div>
-            <h1 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
+            <h1 className="break-words text-xl font-extrabold text-slate-900 sm:text-2xl">
               {campaign.title}
             </h1>
           </div>

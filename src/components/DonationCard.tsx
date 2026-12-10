@@ -389,11 +389,11 @@ export function DonationCard({
   return (
     <div
       id="donate-card"
-      className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+      className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
     >
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-4 flex items-center justify-between gap-2">
         <h3 className="text-lg font-bold text-slate-900">Contribute to Care</h3>
-        <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
+        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-emerald-700">
           <Lock className="h-3.5 w-3.5" />
           Razorpay Secure
         </span>
@@ -403,7 +403,7 @@ export function DonationCard({
         <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900">
           <div className="flex items-start gap-2">
             <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
-            <div className="space-y-2">
+            <div className="min-w-0 flex-1 space-y-2 break-words">
               <p className="font-semibold">Razorpay Test Mode (No Real Charge)</p>
               <p className="text-amber-800 leading-relaxed">
                 Uses Razorpay&apos;s simulated <strong>Netbanking / Card</strong> screen so phones
@@ -546,7 +546,7 @@ export function DonationCard({
                 value={amountInput}
                 onChange={(e) => setAmountInput(e.target.value)}
                 placeholder="Enter custom INR amount (min ₹10)"
-                className="min-h-[44px] w-full rounded-xl border border-slate-200 py-2.5 pl-9 pr-3.5 text-sm font-semibold text-slate-900 tabular-nums focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                className="min-h-[44px] w-full rounded-xl border border-slate-200 py-2.5 pl-9 pr-3.5 text-base font-semibold text-slate-900 tabular-nums focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
               />
             </div>
           </div>
@@ -564,7 +564,7 @@ export function DonationCard({
               placeholder={
                 isAnonymous ? "Optional — shown publicly as Well-wisher" : "Enter full name"
               }
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              className="min-h-[44px] w-full rounded-xl border border-slate-200 px-3.5 py-2 text-base text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
             />
           </div>
 
@@ -578,7 +578,7 @@ export function DonationCard({
               value={donorEmail}
               onChange={(e) => setDonorEmail(e.target.value)}
               placeholder="you@example.com"
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              className="min-h-[44px] w-full rounded-xl border border-slate-200 px-3.5 py-2 text-base text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
             />
           </div>
 
@@ -593,7 +593,7 @@ export function DonationCard({
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Wishing a speedy recovery..."
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-base text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
             />
           </div>
 

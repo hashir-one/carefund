@@ -215,7 +215,7 @@ export function OrganizerCampaignManager({
 
       {/* Post Update & Hospital Receipt */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-5">
+        <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 lg:col-span-5">
           <h2 className="text-base font-bold text-slate-900">Post Treatment Update / Bill</h2>
           <p className="mt-0.5 text-xs text-slate-500">
             Keep donors informed with surgery progress and uploaded hospital receipts.
@@ -248,7 +248,7 @@ export function OrganizerCampaignManager({
                 value={updateTitle}
                 onChange={(e) => setUpdateTitle(e.target.value)}
                 placeholder="e.g., ICU Admission & Pharmacy Bill Settled"
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
               />
             </div>
 
@@ -264,7 +264,7 @@ export function OrganizerCampaignManager({
                 value={updateContent}
                 onChange={(e) => setUpdateContent(e.target.value)}
                 placeholder="Share patient recovery status and breakdown of expenses..."
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm"
               />
             </div>
 
@@ -304,7 +304,7 @@ export function OrganizerCampaignManager({
           </form>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-7">
+        <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 lg:col-span-7">
           <h2 className="text-base font-bold text-slate-900">
             Published Updates ({updates.length})
           </h2>
