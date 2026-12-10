@@ -1,0 +1,103 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ORGANIZER
+  ADMIN
+}
+
+enum CampaignStatus {
+  PENDING
+  ACTIVE
+  PAUSED
+  COMPLETED
+  REJECTED
+}
+
+enum DonationStatus {
+  PENDING
+  CAPTURED
+  FAILED
+}
+
+model User {
+  id           String     @id @default(cuid())
+  name         String
+  email        String     @unique
+  passwordHash String
+  role         Role       @default(ORGANIZER)
+  createdAt    DateTime   @default(now())
+  campaigns    Campaign[]
+}
+
+model Campaign {
+  id              String           @id @default(cuid())
+  userId          String
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug            String           @unique
+  title           String
+  patientName     String
+  category        String
+  story           String           @db.Text
+  hospitalName    String
+  city            String
+  targetAmount    Int
+  raisedAmount    Int              @default(0)
+  deadline        DateTime
+  coverImage      String
+  medicalDocs     Json
+  status          CampaignStatus   @default(PENDING)
+  isVerified      Boolean          @default(false)
+  rejectionReason String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  donations       Donation[]
+  updates         CampaignUpdate[]
+
+  @@index([status, createdAt])
+  @@index([userId])
+  @@index([category])
+}
+
+model Donation {
+  id                String         @id @default(cuid())
+  campaignId        String
+  campaign          Campaign       @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  donorName         String
+  donorEmail        String?
+  message           String?
+  isAnonymous       Boolean        @default(false)
+  amount            Int
+  razorpayOrderId   String         @unique
+  razorpayPaymentId String?        @unique
+  status            DonationStatus @default(PENDING)
+  createdAt         DateTime       @default(now())
+
+  @@index([campaignId, status, createdAt])
+}
+
+model WebhookEvent {
+  id          String   @id @default(cuid())
+  eventId     String   @unique
+  eventType   String
+  processedAt DateTime @default(now())
+}
+
+model CampaignUpdate {
+  id           String   @id @default(cuid())
+  campaignId   String
+  campaign     Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  title        String
+  content      String   @db.Text
+  receiptImage String?
+  createdAt    DateTime @default(now())
+
+  @@index([campaignId, createdAt])
+}
