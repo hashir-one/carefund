@@ -65,16 +65,25 @@ Proxy `https://your-domain.com` to `http://127.0.0.1:3000` (`client_max_body_siz
 
 ## 4. Deploying on Red Hat OpenShift
 
-The container image is built for OpenShift's `restricted-v2` SCC (numeric `USER 1001`, group `0` ownership with `g=u` permissions on `/app` and `/app/uploads`, and direct `./node_modules/.bin/*` execution without `$HOME/.npm` cache writes).
+The container image is built for OpenShift's `restricted-v2` SCC (numeric `USER 1001`, group `0` ownership with `g=u` permissions on `/app` and `/app/uploads`, direct `./node_modules/.bin/*` execution without `$HOME/.npm` cache writes, and automatic DB retry on cold start).
 
-1. Build and push the image to your OpenShift internal registry or Quay:
+1. **Select or create an OpenShift project:**
    ```bash
-   docker build -t image-registry.openshift-image-registry.svc:5000/<namespace>/carefund:latest .
+   oc new-project carefund
    ```
-   *(Or use an OpenShift `Binary` BuildConfig: `oc new-build --name=carefund --binary --strategy=docker` and `oc start-build carefund --from-dir=. --follow`.)*
-2. Edit secrets and image reference in `openshift/carefund.yaml` (`NEXT_PUBLIC_APP_URL` set to your Route URL, plus Razorpay & JWT secrets).
-3. Apply manifests:
+2. **Build CareFund directly inside OpenShift from GitHub (using `Dockerfile`):**
+   ```bash
+   oc new-build https://github.com/hashir-one/carefund.git --strategy=docker --name=carefund
+   ```
+   *(Pass `NEXT_PUBLIC_RAZORPAY_KEY_ID` and `NEXT_PUBLIC_APP_URL` as build env args if baking them into the client bundle: `oc set env bc/carefund NEXT_PUBLIC_RAZORPAY_KEY_ID=rzp_test_...`, then `oc start-build carefund --follow`.)*
+3. **Update secrets in `openshift/carefund.yaml`** (`POSTGRES_PASSWORD`, `DATABASE_URL`, `JWT_SECRET`, `NEXT_PUBLIC_APP_URL`, `RAZORPAY_KEY_ID`, `NEXT_PUBLIC_RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `ADMIN_PASSWORD`).
+   - Also replace `image: carefund:latest` with `image-registry.openshift-image-registry.svc:5000/<your-project>/carefund:latest` if OpenShift ImageStream lookup requires the full registry path in `Deployment`.
+4. **Apply the OpenShift manifests:**
    ```bash
    oc apply -f openshift/carefund.yaml
    ```
-4. OpenShift's TLS-edge `Route` provides automatic HTTPS for OpenGraph previews and Razorpay webhook delivery.
+5. **Get your public HTTPS Route URL:**
+   ```bash
+   oc get route carefund -o jsonpath='https://{.spec.host}{"\n"}'
+   ```
+   Update `NEXT_PUBLIC_APP_URL` in `carefund-secrets` to match that `https://...` Route host (and optionally configure `https://<route-host>/api/webhooks/razorpay` in Razorpay Test Mode Webhooks).
