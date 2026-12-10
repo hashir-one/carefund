@@ -8,6 +8,7 @@ import {
   Users,
   Activity,
   AlertCircle,
+  Pencil,
 } from "lucide-react";
 import { requireAuth } from "@/lib/auth";
 import { formatINR, getProgressPercent } from "@/lib/format";
@@ -167,6 +168,13 @@ export default async function DashboardPage() {
                     >
                       Public Page
                       <ExternalLink className="h-3.5 w-3.5" />
+                    </Link>
+                    <Link
+                      href={`/dashboard/campaigns/${c.id}?edit=1`}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
+                    >
+                      <Pencil className="h-3.5 w-3.5" />
+                      Edit
                     </Link>
                     <Link
                       href={`/dashboard/campaigns/${c.id}`}

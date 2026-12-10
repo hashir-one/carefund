@@ -2,10 +2,11 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ExternalLink, AlertCircle } from "lucide-react";
 import { requireAuth } from "@/lib/auth";
-import { formatINR, getProgressPercent } from "@/lib/format";
+import { formatINR, getProgressPercent, parseMedicalDocs } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 import { CampaignStatusBadge } from "@/components/StatusBadge";
 import { CopyLinkButton } from "@/components/CopyLinkButton";
+import { EditCampaignModal } from "@/components/EditCampaignModal";
 import { OrganizerCampaignManager } from "@/components/OrganizerCampaignManager";
 
 export const dynamic = "force-dynamic";
@@ -54,7 +55,24 @@ export default async function OrganizerCampaignDetailPage({
           Back to Organizer Dashboard
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <EditCampaignModal
+            campaign={{
+              id: campaign.id,
+              slug: campaign.slug,
+              title: campaign.title,
+              patientName: campaign.patientName,
+              category: campaign.category,
+              hospitalName: campaign.hospitalName,
+              city: campaign.city,
+              targetAmount: campaign.targetAmount,
+              deadline: campaign.deadline.toISOString(),
+              story: campaign.story,
+              coverImage: campaign.coverImage,
+              medicalDocs: parseMedicalDocs(campaign.medicalDocs),
+              status: campaign.status,
+            }}
+          />
           <CopyLinkButton path={`/c/${campaign.slug}`} />
           <Link
             href={`/c/${campaign.slug}`}
