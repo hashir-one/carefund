@@ -7,6 +7,7 @@ app/uploads
 .env
 .env.*
 !.env.example
+openshift/*.local.yaml
 *.log
 *.tsbuildinfo
 tests

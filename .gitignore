@@ -8,10 +8,11 @@
 /out/
 /build
 
-# Environment files
+# Environment & local secret manifests
 .env
 .env.*
 !.env.example
+openshift/*.local.yaml
 
 # Local uploads (persisted via Docker/OpenShift volume in production)
 /uploads/
