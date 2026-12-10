@@ -63,27 +63,17 @@ Proxy `https://your-domain.com` to `http://127.0.0.1:3000` (`client_max_body_siz
 
 ---
 
-## 4. Deploying on Red Hat OpenShift
+## 4. Deploying on Red Hat OpenShift (Web Console GUI or CLI)
 
 The container image is built for OpenShift's `restricted-v2` SCC (numeric `USER 1001`, group `0` ownership with `g=u` permissions on `/app` and `/app/uploads`, direct `./node_modules/.bin/*` execution without `$HOME/.npm` cache writes, and automatic DB retry on cold start).
 
-1. **Select or create an OpenShift project:**
-   ```bash
-   oc new-project carefund
-   ```
-2. **Build CareFund directly inside OpenShift from GitHub (using `Dockerfile`):**
-   ```bash
-   oc new-build https://github.com/hashir-one/carefund.git --strategy=docker --name=carefund
-   ```
-   *(Pass `NEXT_PUBLIC_RAZORPAY_KEY_ID` and `NEXT_PUBLIC_APP_URL` as build env args if baking them into the client bundle: `oc set env bc/carefund NEXT_PUBLIC_RAZORPAY_KEY_ID=rzp_test_...`, then `oc start-build carefund --follow`.)*
-3. **Update secrets in `openshift/carefund.yaml`** (`POSTGRES_PASSWORD`, `DATABASE_URL`, `JWT_SECRET`, `NEXT_PUBLIC_APP_URL`, `RAZORPAY_KEY_ID`, `NEXT_PUBLIC_RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `ADMIN_PASSWORD`).
-   - Also replace `image: carefund:latest` with `image-registry.openshift-image-registry.svc:5000/<your-project>/carefund:latest` if OpenShift ImageStream lookup requires the full registry path in `Deployment`.
-4. **Apply the OpenShift manifests:**
-   ```bash
-   oc apply -f openshift/carefund.yaml
-   ```
-5. **Get your public HTTPS Route URL:**
-   ```bash
-   oc get route carefund -o jsonpath='https://{.spec.host}{"\n"}'
-   ```
-   Update `NEXT_PUBLIC_APP_URL` in `carefund-secrets` to match that `https://...` Route host (and optionally configure `https://<route-host>/api/webhooks/razorpay` in Razorpay Test Mode Webhooks).
+`openshift/carefund.yaml` includes an `ImageStream`, a `BuildConfig` (building `Dockerfile` directly from GitHub), `carefund-secrets`, PVCs, PostgreSQL 16 (`quay.io/sclorg/postgresql-16-c9s`), the `carefund-app` `Deployment` (with `image.openshift.io/triggers`), `Service`, and a TLS-edge `Route`.
+
+### Web Console GUI Deployment
+1. Log in to your OpenShift Web Console and select your **Project** (e.g., `<your-name>-dev` in Developer Sandbox).
+2. Click the **`+` (Import YAML)** button in the top navigation bar.
+3. Paste the contents of `openshift/carefund.yaml` and update:
+   - `carefund-secrets` values (`POSTGRES_PASSWORD`, `DATABASE_URL`, `JWT_SECRET`, `RAZORPAY_KEY_ID`, `NEXT_PUBLIC_RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `ADMIN_PASSWORD`).
+   - `BuildConfig` -> `buildArgs` -> `NEXT_PUBLIC_RAZORPAY_KEY_ID` to match your `rzp_test_...` key.
+4. Click **Create**. OpenShift automatically starts building the image under **Builds -> BuildConfigs -> carefund** and triggers a rollout of `carefund-app` once complete.
+5. Open **Networking -> Routes -> carefund**, copy the `https://...` Location URL, edit `NEXT_PUBLIC_APP_URL` inside **Workloads -> Secrets -> carefund-secrets**, and click **Workloads -> Deployments -> carefund-app -> Actions -> Restart rollout**.

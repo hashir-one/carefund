@@ -1,3 +1,36 @@
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: carefund
+spec:
+  lookupPolicy:
+    local: true
+---
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: carefund
+spec:
+  source:
+    type: Git
+    git:
+      uri: "https://github.com/hashir-one/carefund.git"
+      ref: "main"
+    contextDir: "."
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: "Dockerfile"
+      buildArgs:
+        - name: NEXT_PUBLIC_RAZORPAY_KEY_ID
+          value: "rzp_test_your_key_id"
+  output:
+    to:
+      kind: ImageStreamTag
+      name: "carefund:latest"
+  triggers:
+    - type: ConfigChange
+---
 apiVersion: v1
 kind: Secret
 metadata:
@@ -105,6 +138,18 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: carefund-app
+  annotations:
+    image.openshift.io/triggers: |
+      [
+        {
+          "from": {
+            "kind": "ImageStreamTag",
+            "name": "carefund:latest"
+          },
+          "fieldPath": "spec.template.spec.containers[?(@.name==\"carefund-app\")].image",
+          "paused": false
+        }
+      ]
 spec:
   replicas: 1
   strategy:
@@ -119,9 +164,8 @@ spec:
     spec:
       containers:
         - name: carefund-app
-          # Built by `oc new-build` in the same namespace (ImageStreamTag carefund:latest),
-          # or replace with quay.io/<user>/carefund:latest / internal registry path.
           image: carefund:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 3000
           envFrom:
