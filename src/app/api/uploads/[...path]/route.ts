@@ -12,6 +12,11 @@ export async function GET(
     return NextResponse.json({ error: "File not found" }, { status: 404 });
   }
 
+  const csp =
+    file.mimeType === "application/pdf"
+      ? "default-src 'self'; object-src 'self'; frame-ancestors 'self'"
+      : "default-src 'none'; img-src 'self'; frame-ancestors 'self'";
+
   return new NextResponse(new Uint8Array(file.buffer), {
     status: 200,
     headers: {
@@ -19,6 +24,8 @@ export async function GET(
       "Content-Length": String(file.buffer.length),
       "Content-Disposition": `inline; filename="${file.filename.replace(/"/g, "")}"`,
       "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": csp,
+      "Cross-Origin-Resource-Policy": "same-site",
       "Cache-Control": "public, max-age=31536000, immutable",
     },
   });

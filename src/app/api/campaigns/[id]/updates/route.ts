@@ -1,15 +1,29 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { enforceRateLimit } from "@/lib/rateLimit";
+import { verifySameOrigin } from "@/lib/security";
 
 export async function POST(
   request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: "Cross-origin request rejected" }, { status: 403 });
+  }
+
   const user = await requireAuth();
   if (!user) {
     return NextResponse.json({ error: "Authentication required" }, { status: 401 });
   }
+
+  const rate = enforceRateLimit(request, {
+    scope: "create_update",
+    limit: 20,
+    windowMs: 60 * 60 * 1000,
+    identifier: user.userId,
+  });
+  if (rate.blocked) return rate.blocked;
 
   const { id } = await context.params;
   const campaign = await prisma.campaign.findUnique({ where: { id } });

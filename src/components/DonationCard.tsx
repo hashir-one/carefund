@@ -94,6 +94,7 @@ export function DonationCard({
   const [donorEmail, setDonorEmail] = useState("");
   const [message, setMessage] = useState("");
   const [isAnonymous, setIsAnonymous] = useState(false);
+  const [allowTestUpi, setAllowTestUpi] = useState(false);
 
   const [processing, setProcessing] = useState(false);
   const [checkingStatus, setCheckingStatus] = useState(false);
@@ -286,8 +287,21 @@ export function DonationCard({
         order_id: orderId,
         prefill: {
           name: isAnonymous ? "Well-wisher" : donorName.trim(),
-          email: donorEmail.trim() || undefined,
+          email: donorEmail.trim() || (isTestMode ? "test.donor@carefund.org" : undefined),
+          ...(isTestMode ? { contact: "9999999999" } : {}),
         },
+        ...(isTestMode && !allowTestUpi
+          ? {
+              method: {
+                upi: false,
+                card: true,
+                netbanking: true,
+                wallet: true,
+                paylater: false,
+                emi: false,
+              },
+            }
+          : {}),
         notes: {
           campaignId,
           donationId: orderData.donationId,
@@ -386,22 +400,35 @@ export function DonationCard({
       </div>
 
       {isTestMode && (
-        <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+        <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900">
           <div className="flex items-start gap-2">
             <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
-            <div className="space-y-1">
-              <p className="font-semibold">Razorpay Test Mode Active</p>
-              <p className="text-amber-800">
-                Enter UPI ID{" "}
+            <div className="space-y-2">
+              <p className="font-semibold">Razorpay Test Mode (No Real Charge)</p>
+              <p className="text-amber-800 leading-relaxed">
+                Uses Razorpay&apos;s simulated <strong>Netbanking / Card</strong> screen so phones
+                never launch real GPay:
+                <br />• <strong>Netbanking:</strong> Pick any bank &rarr; click{" "}
+                <strong>Success</strong>
+                <br />• <strong>Test Card:</strong>{" "}
                 <code className="rounded bg-amber-100 px-1 font-mono font-semibold">
-                  success@razorpay
+                  4111 1111 1111 1111
                 </code>{" "}
-                or use Test Card / Netbanking.
+                · Exp <code className="rounded bg-amber-100 px-1 font-mono">12/30</code> · CVV{" "}
+                <code className="rounded bg-amber-100 px-1 font-mono">123</code>
               </p>
-              <p className="text-[11px] font-medium text-amber-900">
-                On phones: avoid tapping real GPay / PhonePe app buttons in Test Mode—real UPI apps
-                cannot complete sandbox orders. Choose <strong>UPI ID / Number</strong> instead.
-              </p>
+              <label className="flex items-center gap-2 pt-0.5 text-[11px] font-medium text-amber-900 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={allowTestUpi}
+                  onChange={(e) => setAllowTestUpi(e.target.checked)}
+                  className="h-3.5 w-3.5 rounded border-amber-400 text-amber-700 focus:ring-amber-600"
+                />
+                <span>
+                  Enable UPI Collect (<code className="font-mono">success@razorpay</code>) — do not
+                  tap GPay icon on mobile
+                </span>
+              </label>
             </div>
           </div>
         </div>

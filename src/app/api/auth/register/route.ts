@@ -1,8 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSessionToken, hashPassword, setSessionCookie } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { enforceRateLimit } from "@/lib/rateLimit";
+import { verifySameOrigin } from "@/lib/security";
 
 export async function POST(request: NextRequest) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: "Cross-origin request rejected" }, { status: 403 });
+  }
+
+  const rate = enforceRateLimit(request, {
+    scope: "auth_register",
+    limit: 5,
+    windowMs: 60 * 60 * 1000,
+  });
+  if (rate.blocked) return rate.blocked;
+
   try {
     const body = await request.json();
     const name = typeof body?.name === "string" ? body.name.trim() : "";
@@ -20,9 +33,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Please enter a valid email address" }, { status: 400 });
     }
 
-    if (password.length < 8) {
+    if (password.length < 8 || password.length > 128) {
       return NextResponse.json(
-        { error: "Password must be at least 8 characters long" },
+        { error: "Password must be between 8 and 128 characters long" },
         { status: 400 }
       );
     }
@@ -64,7 +77,7 @@ export async function POST(request: NextRequest) {
         user,
         redirectTo: "/dashboard",
       },
-      { status: 201 }
+      { status: 201, headers: rate.headers }
     );
   } catch (error) {
     console.error("Register error:", error);

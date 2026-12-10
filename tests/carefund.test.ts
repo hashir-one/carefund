@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import path from "node:path";
 import test from "node:test";
+import { NextRequest } from "next/server";
 import { CampaignStatus, DonationStatus } from "@prisma/client";
 import {
   createSessionToken,
@@ -11,7 +12,14 @@ import {
   verifySessionToken,
 } from "../src/lib/auth";
 import { captureDonationInTx, failDonationInTx } from "../src/lib/payments";
+import {
+  checkRateLimit,
+  enforceRateLimit,
+  getClientIp,
+  resetRateLimitsForTest,
+} from "../src/lib/rateLimit";
 import { verifyCheckoutSignature, verifyWebhookSignature } from "../src/lib/razorpay";
+import { verifySameOrigin } from "../src/lib/security";
 import {
   MAX_UPLOAD_BYTES,
   resolveSafeUploadPath,
@@ -191,4 +199,68 @@ test("Auth helpers hash passwords, verify JWTs, and handle OpenShift HTTPS proxy
 
   assert.equal(shouldUseSecureCookie(null), false);
   assert.equal(shouldUseSecureCookie("https"), true);
+});
+
+test("Rate limiter enforces sliding window limits, per-IP isolation, and 429 headers", () => {
+  resetRateLimitsForTest();
+
+  const t0 = 1_700_000_000_000;
+  assert.equal(checkRateLimit("login:1.2.3.4", 2, 60_000, t0).allowed, true);
+  assert.equal(checkRateLimit("login:1.2.3.4", 2, 60_000, t0 + 1000).allowed, true);
+
+  const blocked = checkRateLimit("login:1.2.3.4", 2, 60_000, t0 + 2000);
+  assert.equal(blocked.allowed, false);
+  assert.equal(blocked.remaining, 0);
+  assert.ok(blocked.retryAfterSeconds >= 58);
+
+  // Separate key remains allowed
+  assert.equal(checkRateLimit("login:5.6.7.8", 2, 60_000, t0 + 2000).allowed, true);
+
+  // Window expires cleanly
+  assert.equal(checkRateLimit("login:1.2.3.4", 2, 60_000, t0 + 61_000).allowed, true);
+
+  // HTTP 429 response helper & Cloudflare IP extraction
+  resetRateLimitsForTest();
+  const req = new NextRequest("https://carefund.hxdev.in/api/auth/login", {
+    method: "POST",
+    headers: { "cf-connecting-ip": "203.0.113.10" },
+  });
+  assert.equal(getClientIp(req), "203.0.113.10");
+  assert.equal(enforceRateLimit(req, { scope: "test_scope", limit: 1, windowMs: 60_000 }).blocked, null);
+  const second = enforceRateLimit(req, { scope: "test_scope", limit: 1, windowMs: 60_000 });
+  assert.ok(second.blocked);
+  assert.equal(second.blocked.status, 429);
+  assert.ok(second.blocked.headers.get("Retry-After"));
+});
+
+test("verifySameOrigin blocks cross-site mutations while allowing same-origin requests", () => {
+  process.env.NEXT_PUBLIC_APP_URL = "https://carefund.hxdev.in";
+
+  const sameOriginReq = new NextRequest("https://carefund.hxdev.in/api/campaigns", {
+    method: "POST",
+    headers: {
+      origin: "https://carefund.hxdev.in",
+      host: "carefund.hxdev.in",
+      "sec-fetch-site": "same-origin",
+    },
+  });
+  assert.equal(verifySameOrigin(sameOriginReq), true);
+
+  const crossOriginReq = new NextRequest("https://carefund.hxdev.in/api/campaigns", {
+    method: "POST",
+    headers: {
+      origin: "https://evil.example.com",
+      host: "carefund.hxdev.in",
+    },
+  });
+  assert.equal(verifySameOrigin(crossOriginReq), false);
+
+  const fetchSiteCross = new NextRequest("https://carefund.hxdev.in/api/campaigns", {
+    method: "POST",
+    headers: {
+      "sec-fetch-site": "cross-site",
+      host: "carefund.hxdev.in",
+    },
+  });
+  assert.equal(verifySameOrigin(fetchSiteCross), false);
 });

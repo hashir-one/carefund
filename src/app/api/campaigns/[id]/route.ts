@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { CampaignStatus } from "@prisma/client";
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { verifySameOrigin } from "@/lib/security";
 
 export async function GET(
   _request: NextRequest,
@@ -40,6 +41,10 @@ export async function PATCH(
   request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: "Cross-origin request rejected" }, { status: 403 });
+  }
+
   const user = await requireAuth();
   if (!user) {
     return NextResponse.json({ error: "Authentication required" }, { status: 401 });

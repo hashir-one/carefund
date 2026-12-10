@@ -2,9 +2,22 @@ import { NextRequest, NextResponse } from "next/server";
 import { DonationStatus } from "@prisma/client";
 import { captureDonationInTx, failDonationInTx } from "@/lib/payments";
 import { prisma } from "@/lib/prisma";
+import { enforceRateLimit } from "@/lib/rateLimit";
 import { getRazorpayClient } from "@/lib/razorpay";
+import { verifySameOrigin } from "@/lib/security";
 
 export async function POST(request: NextRequest) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: "Cross-origin request rejected" }, { status: 403 });
+  }
+
+  const rate = enforceRateLimit(request, {
+    scope: "donation_status",
+    limit: 30,
+    windowMs: 10 * 60 * 1000,
+  });
+  if (rate.blocked) return rate.blocked;
+
   try {
     const body = await request.json();
     const orderId = typeof body?.orderId === "string" ? body.orderId.trim() : "";
