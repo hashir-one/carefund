@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   serverExternalPackages: ["bcryptjs", "razorpay"],
+  experimental: {
+    cpus: 2,
+    memoryBasedWorkersCount: true,
+  },
 };
 
 export default nextConfig;
