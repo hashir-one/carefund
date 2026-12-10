@@ -12,6 +12,7 @@ import {
   verifySessionToken,
 } from "../src/lib/auth";
 import { captureDonationInTx, failDonationInTx } from "../src/lib/payments";
+import { isBlockedDevToolsShortcut } from "../src/lib/browserGuard";
 import {
   checkRateLimit,
   enforceRateLimit,
@@ -263,4 +264,18 @@ test("verifySameOrigin blocks cross-site mutations while allowing same-origin re
     },
   });
   assert.equal(verifySameOrigin(fetchSiteCross), false);
+});
+
+test("isBlockedDevToolsShortcut blocks DevTools shortcuts while allowing standard editing keys", () => {
+  assert.equal(isBlockedDevToolsShortcut({ key: "F12" }), true);
+  assert.equal(isBlockedDevToolsShortcut({ key: "I", ctrlKey: true, shiftKey: true }), true);
+  assert.equal(isBlockedDevToolsShortcut({ key: "j", ctrlKey: true, shiftKey: true }), true);
+  assert.equal(isBlockedDevToolsShortcut({ key: "c", ctrlKey: true, shiftKey: true }), true);
+  assert.equal(isBlockedDevToolsShortcut({ key: "u", ctrlKey: true }), true);
+  assert.equal(isBlockedDevToolsShortcut({ key: "i", metaKey: true, altKey: true }), true);
+
+  // Preserve standard copy/paste and typing shortcuts
+  assert.equal(isBlockedDevToolsShortcut({ key: "c", ctrlKey: true }), false);
+  assert.equal(isBlockedDevToolsShortcut({ key: "v", ctrlKey: true }), false);
+  assert.equal(isBlockedDevToolsShortcut({ key: "i", ctrlKey: true }), false);
 });

@@ -40,8 +40,6 @@ function ensureSampleAssets(): { coverUrl: string; docUrl: string; docSize: numb
 }
 
 async function main() {
-  const { coverUrl, docUrl, docSize } = ensureSampleAssets();
-
   const adminEmail = (process.env.ADMIN_EMAIL || "admin@carefund.org").trim().toLowerCase();
   const adminPassword = process.env.ADMIN_PASSWORD || "Admin@123456";
   const adminHash = await bcrypt.hash(adminPassword, 10);
@@ -56,6 +54,16 @@ async function main() {
       role: Role.ADMIN,
     },
   });
+
+  if (process.env.SEED_SAMPLE_CAMPAIGN !== "true") {
+    console.log("Seed complete:", {
+      adminEmail,
+      sampleCampaignSeeded: false,
+    });
+    return;
+  }
+
+  const { coverUrl, docUrl, docSize } = ensureSampleAssets();
 
   const organizerEmail = "priya.sharma@carefund.org";
   const organizerHash = await bcrypt.hash("Organizer@123456", 10);
